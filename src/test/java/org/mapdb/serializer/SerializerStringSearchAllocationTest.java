@@ -2,44 +2,29 @@ package org.mapdb.serializer;
 
 import org.junit.Test;
 import org.mapdb.Serializer;
+import com.sun.management.ThreadMXBean;
 
+import java.lang.management.ManagementFactory;
 import java.nio.charset.StandardCharsets;
 import java.io.ByteArrayOutputStream;
-import java.nio.file.Paths;
+import java.io.PrintStream;
 import java.util.Arrays;
 import java.util.Comparator;
-import java.util.concurrent.TimeUnit;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 
 public class SerializerStringSearchAllocationTest {
 
-    @Test
+    @Test(timeout = 15000)
     public void largeSearchFitsTheExistingValuesAndQuery() throws Exception {
         for (String serializer : new String[]{"plain", "delta", "originalHash"}) {
             for (String mode : new String[]{"natural", "comparator"}) {
-                Process child = new ProcessBuilder(
-                        Paths.get(System.getProperty("java.home"), "bin", "java").toString(),
-                        "-Xms24m", "-Xmx24m", "-XX:+UseSerialGC", "-XX:NewRatio=15",
-                        "-cp", System.getProperty("java.class.path"),
-                        SerializerStringSearchAllocationTest.class.getName(), serializer, mode).redirectErrorStream(true).start();
-                try {
-                    assertTrue("String search child did not finish: " + serializer + "/" + mode,
-                            child.waitFor(15, TimeUnit.SECONDS));
-                    ByteArrayOutputStream bytes = new ByteArrayOutputStream();
-                    byte[] buffer = new byte[4096];
-                    int count;
-                    while ((count = child.getInputStream().read(buffer)) != -1) bytes.write(buffer, 0, count);
-                    String output = new String(bytes.toByteArray(), StandardCharsets.UTF_8);
-                    assertEquals(serializer + "/" + mode + ":\n" + output, 0, child.exitValue());
-                    assertEquals("SEARCH_COMPLETE\n", output);
-                } finally {
-                    if (child.isAlive()) {
-                        child.destroyForcibly();
-                        assertTrue("String search child must stop", child.waitFor(5, TimeUnit.SECONDS));
-                    }
+                ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+                try (PrintStream output = new PrintStream(bytes, true, "UTF-8")) {
+                    search(serializer, mode, output);
                 }
+                assertEquals("SEARCH_COMPLETE\n", new String(bytes.toByteArray(), StandardCharsets.UTF_8));
             }
         }
     }
@@ -92,19 +77,33 @@ public class SerializerStringSearchAllocationTest {
     }
 
     public static void main(String[] args) {
-        GroupSerializer<String> serializer = args[0].equals("plain") ? Serializer.STRING :
-                args[0].equals("delta") ? Serializer.STRING_DELTA : Serializer.STRING_ORIGHASH;
-        // Query and stored characters occupy 16 MiB. Non-Latin characters keep that
-        // size the same before and after compact Strings. A further 8-MiB copy cannot
-        // fit in the 24-MiB child; its fixed old-generation space holds the two inputs.
+        search(args[0], args[1], System.out);
+    }
+
+    private static void search(String kind, String mode, PrintStream output) {
+        GroupSerializer<String> serializer = kind.equals("plain") ? Serializer.STRING :
+                kind.equals("delta") ? Serializer.STRING_DELTA : Serializer.STRING_ORIGHASH;
+        ThreadMXBean bean = (ThreadMXBean) ManagementFactory.getThreadMXBean();
+        assertTrue("The JVM must support public thread-allocation measurements", bean.isThreadAllocatedMemorySupported());
+        bean.setThreadAllocatedMemoryEnabled(true);
         String query = largeQuery();
+        assertEquals(4194304, query.length());
         Object values = serializer.valueArrayFromArray(new String[]{query});
+        // The original 24-MiB budget leaves less than 8 MiB beside the two
+        // 8-MiB inputs. Count cumulative search allocations, including reclaimed
+        // copies, rather than timing JVM startup, input preparation and searches.
+        long thread = Thread.currentThread().getId();
+        long before = bean.getThreadAllocatedBytes(thread);
         for (int iteration = 0; iteration < 20; iteration++) {
-            int result = args[1].equals("natural") ? serializer.valueArraySearch(values, query) :
+            int result = mode.equals("natural") ? serializer.valueArraySearch(values, query) :
                     serializer.valueArraySearch(values, query, serializer);
-            if (result != 0) throw new AssertionError("Expected index 0 but received " + result);
+            assertEquals("Every large string search must find its exact index", 0, result);
         }
-        System.out.print("SEARCH_COMPLETE\n");
+        long allocated = bean.getThreadAllocatedBytes(thread) - before;
+        assertTrue(kind + "/" + mode + " allocated " + allocated
+                        + " bytes for 20 large queries; expected less than 8388608 bytes beside the existing values and query",
+                allocated >= 0 && allocated < 8388608L);
+        output.print("SEARCH_COMPLETE\n");
     }
 
     private static String largeQuery() {
