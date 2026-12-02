@@ -1,4 +1,4 @@
-name: CI
+name: MapDB CI
 
 on:
   push:
