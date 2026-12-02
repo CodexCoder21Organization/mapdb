@@ -133,6 +133,7 @@ class HTreeMapExpirationTest {
     fun concurrentExpire_update() {
         val freshGenerations = ConcurrentHashMap<Int, Int>()
         val writes = AtomicInteger()
+        val freshEvictions = AtomicInteger()
         val listener = MapModificationListener<Int, Int> { key, oldValue, newValue, triggered ->
             if (!triggered) {
                 writes.incrementAndGet()
@@ -140,6 +141,9 @@ class HTreeMapExpirationTest {
             if (oldValue == null && newValue != null) {
                 freshGenerations[key] = newValue
             } else {
+                if (triggered && freshGenerations.containsKey(key)) {
+                    freshEvictions.incrementAndGet()
+                }
                 freshGenerations.remove(key)
             }
         }
@@ -156,11 +160,22 @@ class HTreeMapExpirationTest {
                 }
             }
             assertEquals(16 * size, writes.get())
+            // A final put can recreate a key after an earlier updated generation expired.
+            // Such a generation has not been updated and must survive update-only expiration.
             val expectedSurvivors = HashMap(freshGenerations)
             Thread.sleep(map.expireUpdateTTL + 1)
             map.expireEvict()
-            assertTrue("Every final generation must expire; fresh generations: " + expectedSurvivors.size,
-                    map.isEmpty())
+            assertEquals(0, freshEvictions.get())
+            assertEquals(expectedSurvivors, map.toMap())
+
+            // Give every survivor its own update, then require the original complete drain.
+            for ((key, value) in expectedSurvivors) {
+                assertEquals(value, map.put(key, value))
+            }
+            assertEquals(16 * size + expectedSurvivors.size, writes.get())
+            Thread.sleep(map.expireUpdateTTL + 1)
+            map.expireEvict()
+            assertTrue(map.isEmpty())
         } finally {
             map.close()
         }

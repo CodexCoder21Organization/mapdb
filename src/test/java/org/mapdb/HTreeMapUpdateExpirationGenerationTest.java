@@ -2,6 +2,9 @@ package org.mapdb;
 
 import org.junit.Test;
 
+import java.util.Collections;
+import java.util.HashMap;
+
 import static org.junit.Assert.*;
 
 public class HTreeMapUpdateExpirationGenerationTest {
@@ -24,7 +27,12 @@ public class HTreeMapUpdateExpirationGenerationTest {
             assertEquals(Integer.valueOf(30), map.put(2, 31));
             Thread.sleep(301);
             map.expireEvict();
-            assertTrue("Every final generation must expire after reinsertion", map.isEmpty());
+            assertEquals(Collections.singletonMap(1, 20), new HashMap<>(map));
+
+            assertEquals(Integer.valueOf(20), map.put(1, 20));
+            Thread.sleep(301);
+            map.expireEvict();
+            assertTrue(map.isEmpty());
         } finally {
             db.close();
         }
