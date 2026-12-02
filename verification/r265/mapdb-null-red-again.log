@@ -1,0 +1,32 @@
+JUnit version 4.13.2
+.E.E.E.E.E.E
+Time: 0.113
+There were 6 failures:
+1) emptyNullSearchPreservesBothOverloadContracts[plain](org.mapdb.serializer.SerializerStringEmptyNullSearchTest)
+org.junit.ComparisonFailure: The direct overload must preserve the complete original JDK diagnostic expected:<...nnot invoke "String.[toCharArray]()" because "key" is...> but was:<...nnot invoke "String.[length]()" because "key" is...>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.mapdb.serializer.SerializerStringEmptyNullSearchTest.emptyNullSearchPreservesBothOverloadContracts(SerializerStringEmptyNullSearchTest.java:38)
+2) emptyNullSearchPreservesBothOverloadContracts[delta](org.mapdb.serializer.SerializerStringEmptyNullSearchTest)
+org.junit.ComparisonFailure: The direct overload must preserve the complete original JDK diagnostic expected:<...nnot invoke "String.[toCharArray]()" because "key" is...> but was:<...nnot invoke "String.[length]()" because "key" is...>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.mapdb.serializer.SerializerStringEmptyNullSearchTest.emptyNullSearchPreservesBothOverloadContracts(SerializerStringEmptyNullSearchTest.java:38)
+3) emptyNullSearchPreservesBothOverloadContracts[originalHash](org.mapdb.serializer.SerializerStringEmptyNullSearchTest)
+org.junit.ComparisonFailure: The direct overload must preserve the complete original JDK diagnostic expected:<...nnot invoke "String.[toCharArray]()" because "key" is...> but was:<...nnot invoke "String.[length]()" because "key" is...>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.mapdb.serializer.SerializerStringEmptyNullSearchTest.emptyNullSearchPreservesBothOverloadContracts(SerializerStringEmptyNullSearchTest.java:38)
+4) nonemptyNullSearchPreservesComparatorFailure[plain](org.mapdb.serializer.SerializerStringNonemptyNullSearchTest)
+org.junit.ComparisonFailure: A null query must retain the comparator's complete failure message expected:<Cannot invoke "[java.lang.Comparable.compareTo(Object)" because "first]" is null> but was:<Cannot invoke "[String.length()" because "key]" is null>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.mapdb.serializer.SerializerStringNonemptyNullSearchTest.nonemptyNullSearchPreservesComparatorFailure(SerializerStringNonemptyNullSearchTest.java:42)
+5) nonemptyNullSearchPreservesComparatorFailure[delta](org.mapdb.serializer.SerializerStringNonemptyNullSearchTest)
+org.junit.ComparisonFailure: A null query must retain the comparator's complete failure message expected:<Cannot invoke "[java.lang.Comparable.compareTo(Object)" because "first]" is null> but was:<Cannot invoke "[String.length()" because "key]" is null>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.mapdb.serializer.SerializerStringNonemptyNullSearchTest.nonemptyNullSearchPreservesComparatorFailure(SerializerStringNonemptyNullSearchTest.java:42)
+6) nonemptyNullSearchPreservesComparatorFailure[originalHash](org.mapdb.serializer.SerializerStringNonemptyNullSearchTest)
+org.junit.ComparisonFailure: A null query must retain the comparator's complete failure message expected:<Cannot invoke "[java.lang.Comparable.compareTo(Object)" because "first]" is null> but was:<Cannot invoke "[String.length()" because "key]" is null>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.mapdb.serializer.SerializerStringNonemptyNullSearchTest.nonemptyNullSearchPreservesComparatorFailure(SerializerStringNonemptyNullSearchTest.java:42)
+
+FAILURES!!!
+Tests run: 6,  Failures: 6
+

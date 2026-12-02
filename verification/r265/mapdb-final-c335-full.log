@@ -1,0 +1,499 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------------< org.mapdb:mapdb >---------------------------
+[INFO] Building mapdb 3.1.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[WARNING] Ignoring incompatible plugin version 4.0.0-beta-3: The plugin org.apache.maven.plugins:maven-install-plugin:4.0.0-beta-3 requires Maven version 4.0.0-rc-6
+[INFO] Latest version of plugin org.apache.maven.plugins:maven-install-plugin failed compatibility check
+[INFO] Looking for compatible RELEASE version of plugin org.apache.maven.plugins:maven-install-plugin
+[WARNING] Ignoring incompatible plugin version 4.0.0-beta-2: The plugin org.apache.maven.plugins:maven-install-plugin:4.0.0-beta-2 requires Maven version 4.0.0-rc-2
+[WARNING] Ignoring incompatible plugin version 4.0.0-beta-1: The plugin org.apache.maven.plugins:maven-install-plugin:4.0.0-beta-1 requires Maven version 4.0.0-beta-3
+[INFO] Selected plugin org.apache.maven.plugins:maven-install-plugin:3.2.0
+[WARNING] Ignoring incompatible plugin version 4.0.0-beta-3: The plugin org.apache.maven.plugins:maven-deploy-plugin:4.0.0-beta-3 requires Maven version 4.0.0-rc-6
+[INFO] Latest version of plugin org.apache.maven.plugins:maven-deploy-plugin failed compatibility check
+[INFO] Looking for compatible RELEASE version of plugin org.apache.maven.plugins:maven-deploy-plugin
+[WARNING] Ignoring incompatible plugin version 4.0.0-beta-2: The plugin org.apache.maven.plugins:maven-deploy-plugin:4.0.0-beta-2 requires Maven version 4.0.0-rc-2
+[WARNING] Ignoring incompatible plugin version 4.0.0-beta-1: The plugin org.apache.maven.plugins:maven-deploy-plugin:4.0.0-beta-1 requires Maven version 4.0.0-beta-3
+[INFO] Selected plugin org.apache.maven.plugins:maven-deploy-plugin:3.2.0
+[INFO] 
+[INFO] --- enforcer:1.0:enforce (enforce-maven) @ mapdb ---
+[INFO] 
+[INFO] --- kotlin:1.9.25:compile (compile) @ mapdb ---
+WARN: Attempt to load key 'java.correct.class.type.by.place.resolve.scope' for not yet loaded registry
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/BTreeMap.kt: (90, 69) Unchecked cast: GroupSerializer<(raw) Any!>! to GroupSerializer<K>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/BTreeMap.kt: (91, 71) Unchecked cast: GroupSerializer<(raw) Any!>! to GroupSerializer<V>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/BTreeMap.kt: (201, 102) Unchecked cast: GroupSerializer<out Any?>! to GroupSerializer<Any>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/BTreeMap.kt: (244, 95) Unchecked cast: K to K & Any
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/BTreeMap.kt: (256, 30) Unchecked cast: K to K & Any
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/BTreeMap.kt: (265, 18) Unchecked cast: Any? to V?
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/BTreeMap.kt: (297, 13) Name shadowed: pos
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/BTreeMap.kt: (306, 26) Unnecessary non-null assertion (!!) on a non-null receiver of type K
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/BTreeMap.kt: (333, 90) Unchecked cast: K? to K
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/BTreeMap.kt: (378, 49) Conditional branch result of type V is implicitly cast to Any
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/BTreeMap.kt: (379, 38) Conditional branch result of type Long is implicitly cast to Any
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/BTreeMap.kt: (424, 50) Unchecked cast: K? to K
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/BTreeMap.kt: (509, 86) Unchecked cast: K? to K
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/BTreeMap.kt: (520, 38) Variable 'oldValueRecid' initializer is redundant
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/BTreeMap.kt: (534, 50) Condition 'oldValueExpanded!=null' is always 'true'
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/BTreeMap.kt: (534, 115) Unnecessary non-null assertion (!!) on a non-null receiver of type V
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/BTreeMap.kt: (642, 29) Conditional branch result of type V is implicitly cast to Any?
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/BTreeMap.kt: (643, 18) Conditional branch result of type Long is implicitly cast to Any?
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/BTreeMap.kt: (665, 44) 'getter for id: Long' is deprecated. Deprecated in Java
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/BTreeMap.kt: (675, 54) 'getter for id: Long' is deprecated. Deprecated in Java
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/BTreeMap.kt: (682, 41) 'getter for id: Long' is deprecated. Deprecated in Java
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/BTreeMap.kt: (696, 41) 'getter for id: Long' is deprecated. Deprecated in Java
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/BTreeMap.kt: (732, 21) Variable 'prevLink' is assigned but never accessed
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/BTreeMap.kt: (739, 25) Name shadowed: node
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/BTreeMap.kt: (755, 21) The value 'recid' assigned to 'var prevLink: Long defined in org.mapdb.BTreeMap.verify.verifyRecur' is never used
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/BTreeMap.kt: (777, 17) Name shadowed: node
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/BTreeMap.kt: (787, 68) Unchecked cast: K? to K
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/BTreeMap.kt: (954, 68) Unchecked cast: V? to V
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/BTreeMap.kt: (980, 28) Unchecked cast: BTreeMap<K, V> to BTreeMapJava.ConcurrentNavigableMap2<K, Any>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/BTreeMap.kt: (1016, 42) Unnecessary non-null assertion (!!) on a non-null receiver of type Long
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/BTreeMap.kt: (1070, 46) Unnecessary non-null assertion (!!) on a non-null receiver of type Long
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/BTreeMap.kt: (1534, 25) Variable 'pos' initializer is redundant
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/BTreeMap.kt: (1692, 57) Unchecked cast: Any to K
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/BTreeMap.kt: (1693, 76) Unchecked cast: Any to V
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/BTreeMap.kt: (1718, 23) This class shouldn't be used in Kotlin. Use kotlin.collections.Map or kotlin.collections.MutableMap instead.
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/BTreeMap.kt: (1755, 13) Condition 'action == null' is always 'false'
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/BTreeMap.kt: (1774, 13) Condition 'procedure == null' is always 'false'
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/BTreeMap.kt: (1792, 13) Condition 'procedure == null' is always 'false'
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/BTreeMap.kt: (1886, 65) Unchecked cast: V? to V
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/BTreeMap.kt: (1953, 38) Unchecked cast: V? to V
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/BTreeMap.kt: (1962, 38) Unchecked cast: V? to V
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/BTreeMap.kt: (1993, 21) Name shadowed: key
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/BTreeMap.kt: (1995, 68) Unchecked cast: V? to V
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/BTreeMap.kt: (2029, 21) Name shadowed: key
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/BTreeMap.kt: (2036, 21) Name shadowed: key
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/BTreeMap.kt: (2049, 21) Name shadowed: key
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/DB.kt: (265, 20) Identity equality for arguments of types Long and Long is deprecated
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/DB.kt: (407, 30) Unchecked cast: Any? to E
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/DB.kt: (481, 30) Conditional branch result of type HTreeMap<out Any?, out Any?> is implicitly cast to Any?
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/DB.kt: (482, 30) Conditional branch result of type HTreeMap.KeySet<out Any?> is implicitly cast to Any?
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/DB.kt: (483, 30) Conditional branch result of type BTreeMap<out Any?, out Any?> is implicitly cast to Any?
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/DB.kt: (484, 30) Conditional branch result of type NavigableSet<out Any?> is implicitly cast to Any?
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/DB.kt: (486, 36) Conditional branch result of type Atomic.Boolean is implicitly cast to Any?
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/DB.kt: (487, 36) Conditional branch result of type Atomic.Integer is implicitly cast to Any?
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/DB.kt: (488, 32) Conditional branch result of type Atomic.Var<Any?> is implicitly cast to Any?
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/DB.kt: (489, 35) Conditional branch result of type Atomic.String is implicitly cast to Any?
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/DB.kt: (490, 33) Conditional branch result of type Atomic.Long is implicitly cast to Any?
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/DB.kt: (492, 36) Conditional branch result of type IndexTreeList<Any?> is implicitly cast to Any?
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/DB.kt: (493, 43) Conditional branch result of type IndexTreeLongLongMap is implicitly cast to Any?
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/DB.kt: (495, 25) Conditional branch result of type Nothing? is implicitly cast to Any?
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/DB.kt: (496, 25) Conditional branch result of type DBException.WrongConfiguration is implicitly cast to Any?
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/DB.kt: (497, 15) Unchecked cast: Any? to E
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/DB.kt: (563, 65) Parameter 'i' is never used, could be renamed to _
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/DB.kt: (567, 73) Unchecked cast: GroupSerializerObjectArray<Any?> to Serializer<K>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/DB.kt: (568, 75) Unchecked cast: GroupSerializerObjectArray<Any?> to Serializer<V>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/DB.kt: (594, 44) Unchecked cast: Serializer<A> to Serializer<K>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/DB.kt: (595, 25) Unchecked cast: DB.HashMapMaker<K, V> to DB.HashMapMaker<A, V>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/DB.kt: (599, 48) Unchecked cast: Serializer<A> to Serializer<V>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/DB.kt: (600, 25) Unchecked cast: DB.HashMapMaker<K, V> to DB.HashMapMaker<K, A>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/DB.kt: (717, 16) Condition '_modListeners==null' is always 'false'
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/DB.kt: (719, 26) Unnecessary safe call on a non-null receiver of type MutableList<MapModificationListener<K, V>>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/DB.kt: (737, 80) Unchecked cast: V? to V
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/DB.kt: (737, 94) Unchecked cast: V? to V
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/DB.kt: (877, 74) Unchecked cast: GroupSerializer<Boolean> to Serializer<V>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/DB.kt: (996, 78) Unchecked cast: GroupSerializerObjectArray<Any?> to GroupSerializer<K>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/DB.kt: (998, 86) Unchecked cast: GroupSerializer<out Any?> to GroupSerializer<V>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/DB.kt: (1009, 44) Unchecked cast: GroupSerializer<A> to GroupSerializer<K>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/DB.kt: (1010, 25) Unchecked cast: DB.TreeMapMaker<K, V> to DB.TreeMapMaker<A, V>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/DB.kt: (1016, 48) Unchecked cast: GroupSerializer<A> to GroupSerializer<V>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/DB.kt: (1017, 25) Unchecked cast: DB.TreeMapMaker<K, V> to DB.TreeMapMaker<K, A>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/DB.kt: (1132, 52) Unchecked cast: GroupSerializer<Boolean> to GroupSerializer<V>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/DB.kt: (1188, 25) Unchecked cast: DB.TreeSetMaker<E> to DB.TreeSetMaker<A>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/DB.kt: (1206, 51) Unchecked cast: NavigableSet<E?> to NavigableSet<E>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/DB.kt: (1210, 53) Unchecked cast: NavigableSet<E?> to NavigableSet<E>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/DB.kt: (1232, 65) Parameter 'i' is never used, could be renamed to _
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/DB.kt: (1244, 25) Unchecked cast: DB.HashSetMaker<E> to DB.HashSetMaker<A>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/DB.kt: (1392, 32) Unchecked cast: Any? to E
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/DB.kt: (1396, 51) Type mismatch: inferred type is E but Any was expected
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/DB.kt: (1405, 47) Type mismatch: inferred type is E but Any was expected
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/DB.kt: (1415, 22) Name contains characters which can cause problems on Windows: %
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/DB.kt: (1416, 22) Name contains characters which can cause problems on Windows: %
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/DB.kt: (1417, 22) Name contains characters which can cause problems on Windows: %
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/DB.kt: (1511, 91) Unchecked cast: GroupSerializerObjectArray<Any?> to Serializer<E>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/DB.kt: (1702, 20) Parameter 's' is never used, could be renamed to _
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/DBMaker.kt: (46, 29) 'deleteFilesAfterClose(): DBMaker.Maker' is deprecated. method renamed to `fileDeleteAfterClose()`
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/DBMaker.kt: (95, 64) Parameter 'i' is never used, could be renamed to _
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/DBMaker.kt: (103, 64) Parameter 'i' is never used, could be renamed to _
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/DBMaker.kt: (111, 68) Parameter 'i' is never used, could be renamed to _
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/DBMaker.kt: (119, 68) Parameter 'i' is never used, could be renamed to _
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/DBMaker.kt: (460, 76) Unnecessary non-null assertion (!!) on a non-null receiver of type VolumeFactory
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/DBMaker.kt: (474, 73) Unnecessary non-null assertion (!!) on a non-null receiver of type VolumeFactory
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/HTreeMap.kt: (54, 63) Unchecked cast: GroupSerializer<(raw) Any!>! to Serializer<K>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/HTreeMap.kt: (55, 65) Unchecked cast: GroupSerializer<(raw) Any!>! to Serializer<V>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/HTreeMap.kt: (165, 57) Unchecked cast: Any to K & Any
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/HTreeMap.kt: (166, 59) Unchecked cast: Any to V & Any
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/HTreeMap.kt: (179, 24) Unchecked cast: Array<Any?> to Array<Any>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/HTreeMap.kt: (191, 57) Unchecked cast: Any to K & Any
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/HTreeMap.kt: (204, 24) Unchecked cast: Array<Any?> to Array<Any>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/HTreeMap.kt: (218, 57) Unchecked cast: Any to K & Any
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/HTreeMap.kt: (232, 24) Unchecked cast: Array<Any?> to Array<Any>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/HTreeMap.kt: (265, 43) Unchecked cast: K to K & Any
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/HTreeMap.kt: (373, 34) Unchecked cast: Any to K
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/HTreeMap.kt: (487, 34) Unchecked cast: Any to K
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/HTreeMap.kt: (552, 45) Parameter 'index' is never used, could be renamed to _
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/HTreeMap.kt: (560, 48) Unchecked cast: Any to K
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/HTreeMap.kt: (605, 34) Unnecessary non-null assertion (!!) on a non-null receiver of type (K) -> V?
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/HTreeMap.kt: (636, 34) Unchecked cast: Any to K
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/HTreeMap.kt: (712, 59) Parameter 'index' is never used, could be renamed to _
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/HTreeMap.kt: (910, 39) Unchecked cast: Any to K
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/HTreeMap.kt: (941, 36) Unchecked cast: Any to K
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/HTreeMap.kt: (948, 53) Unchecked cast: K? to K
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/HTreeMap.kt: (948, 73) Unchecked cast: V? to V
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/HTreeMap.kt: (973, 50) Parameter 'wrappedValue' is never used, could be renamed to _
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/HTreeMap.kt: (974, 25) Unchecked cast: Any to K
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/HTreeMap.kt: (1006, 52) Unchecked cast: HTreeMap<K, V> to HTreeMap<K, Any?>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/HTreeMap.kt: (1024, 41) Parameter 'keyWrapped' is never used, could be renamed to _
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/HTreeMap.kt: (1061, 46) Unchecked cast: Any to K
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/HTreeMap.kt: (1076, 48) Unchecked cast: Any? to K?
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/HTreeMap.kt: (1077, 21) Variable 'expireRecid' is never used
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/HTreeMap.kt: (1083, 17) The expression is unused
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/HTreeMap.kt: (1085, 28) Unchecked cast: Any? to E
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/HTreeMap.kt: (1125, 59) Unchecked cast: Any to K
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/HTreeMap.kt: (1126, 76) Unchecked cast: Any to V
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/HTreeMap.kt: (1151, 23) This class shouldn't be used in Kotlin. Use kotlin.collections.Map or kotlin.collections.MutableMap instead.
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/HTreeMap.kt: (1189, 30) Unchecked cast: K to K & Any
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/HTreeMap.kt: (1195, 33) Unchecked cast: Any to V
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/HTreeMap.kt: (1212, 15) Unnecessary non-null assertion (!!) on a non-null receiver of type BiConsumer<in K, in V>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/HTreeMap.kt: (1219, 43) Unchecked cast: Any to K
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/HTreeMap.kt: (1228, 29) The corresponding parameter in the supertype 'MapExtra' is named 'procedure'. This may cause problems when calling this function with named arguments.
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/HTreeMap.kt: (1235, 43) Unchecked cast: Any to K
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/HTreeMap.kt: (1244, 31) The corresponding parameter in the supertype 'MapExtra' is named 'procedure'. This may cause problems when calling this function with named arguments.
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/HTreeMap.kt: (1283, 43) Unchecked cast: Any to K
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/HTreeMap.kt: (1289, 29) Variable 'value' is never used
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/HTreeMap.kt: (1307, 57) Parameter 'timestamp' is never used, could be renamed to _
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/IndexTreeList.kt: (75, 21) Name shadowed: recid
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/IndexTreeLongLongMap.kt: (93, 13) Expected performance impact from inlining is insignificant. Inlining works best for functions with parameters of functional types
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/IndexTreeLongLongMap.kt: (113, 81) Parameter 'k' is never used, could be renamed to _
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/IndexTreeLongLongMap.kt: (125, 27) Parameter 'k' is never used, could be renamed to _
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/IndexTreeLongLongMap.kt: (126, 17) Name shadowed: v
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/IndexTreeLongLongMap.kt: (184, 27) Parameter 'k' is never used, could be renamed to _
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/IndexTreeLongLongMap.kt: (193, 27) Parameter 'k' is never used, could be renamed to _
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/IndexTreeLongLongMap.kt: (205, 31) Parameter 'k' is never used, could be renamed to _
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/IndexTreeLongLongMap.kt: (224, 58) Parameter 'k' is never used, could be renamed to _
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/IndexTreeLongLongMap.kt: (224, 61) Parameter 'v' is never used, could be renamed to _
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/IndexTreeLongLongMap.kt: (231, 59) Parameter 'k' is never used, could be renamed to _
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/IndexTreeLongLongMap.kt: (238, 60) Parameter 'k' is never used, could be renamed to _
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/IndexTreeLongLongMap.kt: (246, 58) Parameter 'k' is never used, could be renamed to _
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/IndexTreeLongLongMap.kt: (276, 69) Parameter 'k' is never used, could be renamed to _
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/IndexTreeLongLongMap.kt: (287, 69) Parameter 'k' is never used, could be renamed to _
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/IndexTreeLongLongMap.kt: (298, 59) Parameter 'k' is never used, could be renamed to _
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/IndexTreeLongLongMap.kt: (310, 56) Parameter 'k' is never used, could be renamed to _
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/IndexTreeLongLongMap.kt: (446, 55) Parameter 'v' is never used, could be renamed to _
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/IndexTreeLongLongMap.kt: (446, 58) Parameter 'Unit' is never used, could be renamed to _
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/IndexTreeLongLongMap.kt: (452, 58) Parameter 'Unit' is never used, could be renamed to _
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/IndexTreeLongLongMap.kt: (469, 52) Parameter 'k' is never used, could be renamed to _
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/IndexTreeLongLongMap.kt: (469, 58) Parameter 'Unit' is never used, could be renamed to _
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/IndexTreeLongLongMap.kt: (520, 13) Names of the parameter #1 conflict in the following members of supertypes: 'public open fun equals(obj: Any?): Boolean defined in org.mapdb.AbstractMutableLongCollection, public open fun equals(other: Any?): Boolean defined in org.eclipse.collections.api.set.primitive.MutableLongSet'. This may cause problems when calling this function with named arguments.
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/IndexTreeLongLongMap.kt: (734, 28) Identity equality for arguments of types Long and Long is deprecated
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/IndexTreeLongLongMap.kt: (809, 19) Modifier 'open' is redundant because 'abstract' is present
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/IndexTreeLongLongMap.kt: (931, 25) The corresponding parameter in the supertype 'AbstractLongIterable' is named 'other'. This may cause problems when calling this function with named arguments.
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/IndexTreeLongLongMap.kt: (931, 25) The corresponding parameter in the supertype 'MutableLongCollection' is named 'other'. This may cause problems when calling this function with named arguments.
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/Pump.kt: (70, 67) Unnecessary non-null assertion (!!) on a non-null receiver of type ArrayList<V>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/Pump.kt: (73, 31) Unnecessary non-null assertion (!!) on a non-null receiver of type ArrayList<V>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/Pump.kt: (131, 25) Name shadowed: link
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/Pump.kt: (146, 25) Name shadowed: lastKey
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/Pump.kt: (159, 47) Condition 'childFromLowerLevel!=null' is always 'true'
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/QueueLong.kt: (110, 12) Identity equality for arguments of types Long and Long is deprecated
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/QueueLong.kt: (249, 40) Parameter 'l' is never used, could be renamed to _
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/QueueLong.kt: (249, 43) Parameter 'p' is never used, could be renamed to _
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/SortedTableMap.kt: (514, 28) Unchecked cast: Any to K
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/SortedTableMap.kt: (556, 77) Unchecked cast: Any to K
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/SortedTableMap.kt: (556, 103) Unchecked cast: Any to V
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/SortedTableMap.kt: (604, 45) Unchecked cast: Any to V
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/SortedTableMap.kt: (652, 70) Unchecked cast: SortedTableMap<K, V> to ConcurrentNavigableMapExtra<K, Any>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/SortedTableMap.kt: (725, 23) This class shouldn't be used in Kotlin. Use kotlin.collections.Map or kotlin.collections.MutableMap instead.
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/SortedTableMap.kt: (820, 49) Unchecked cast: MutableMap.MutableEntry<K, V?> to MutableMap.MutableEntry<K, V>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/SortedTableMap.kt: (930, 77) Unchecked cast: Any to K
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/SortedTableMap.kt: (930, 103) Unchecked cast: Any to V
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/SortedTableMap.kt: (1121, 83) Unchecked cast: Any to K
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/SortedTableMap.kt: (1121, 109) Unchecked cast: Any to V
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/SortedTableMap.kt: (1131, 21) Name shadowed: lo
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/SortedTableMap.kt: (1136, 49) Unchecked cast: Any to K
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/SortedTableMap.kt: (1189, 28) Unchecked cast: Any to K
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/SortedTableMap.kt: (1344, 45) Unchecked cast: Any to K
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/SortedTableMap.kt: (1354, 21) Name shadowed: lo
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/SortedTableMap.kt: (1359, 49) Unchecked cast: Any to K
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/SortedTableMap.kt: (1407, 45) Unchecked cast: Any to V
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/SortedTableMap.kt: (1598, 45) Unchecked cast: Any to V
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/SortedTableMap.kt: (1608, 21) Name shadowed: lo
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/SortedTableMap.kt: (1613, 49) Unchecked cast: Any to K
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/SortedTableMap.kt: (1670, 60) Unchecked cast: Any to K
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/SortedTableMap.kt: (1691, 83) Unchecked cast: Any to K
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/SortedTableMap.kt: (1691, 107) Unchecked cast: Any to V
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/SortedTableMap.kt: (1702, 21) Name shadowed: hi
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/SortedTableMap.kt: (1707, 49) Unchecked cast: Any to K
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/SortedTableMap.kt: (1758, 60) Unchecked cast: Any to K
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/SortedTableMap.kt: (1782, 28) Unchecked cast: Any to K
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/SortedTableMap.kt: (1787, 21) Name shadowed: hi
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/SortedTableMap.kt: (1792, 49) Unchecked cast: Any to K
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/SortedTableMap.kt: (1848, 60) Unchecked cast: Any to K
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/SortedTableMap.kt: (1874, 28) Unchecked cast: Any to V
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/SortedTableMap.kt: (1879, 21) Name shadowed: hi
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/SortedTableMap.kt: (1884, 49) Unchecked cast: Any to K
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/StoreDirect.kt: (30, 9) Parameter 'fileSyncDisable' is never used
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/StoreDirect.kt: (349, 17) Name shadowed: dataTail
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/StoreDirect.kt: (436, 17) Name shadowed: pos
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/StoreDirect.kt: (770, 37) Variable 'exist' initializer is redundant
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/StoreDirect.kt: (1027, 50) Parameter 'freeRecid' is never used, could be renamed to _
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/StoreDirect.kt: (1036, 25) Name shadowed: freeOffset
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/StoreDirect.kt: (1095, 21) Name shadowed: v
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/StoreDirectAbstract.kt: (297, 17) Name shadowed: reusedDataOffset
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/StoreDirectAbstract.kt: (368, 13) Name shadowed: offset
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/StoreOnHeap.kt: (39, 18) Unchecked cast: Any? to R
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/StoreOnHeap.kt: (60, 49) Unchecked cast: Object to R?
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/StoreTrivial.kt: (169, 17) Variable 'old' is never used
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/StoreTrivial.kt: (200, 17) Variable 'old' is never used
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/StoreTrivial.kt: (448, 16) Identity equality for arguments of types Long and Long is deprecated
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/StoreWAL.kt: (795, 17) Name shadowed: dataTail
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/StoreWAL.kt: (889, 17) Name shadowed: pos
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/Utils.kt: (235, 41) Unchecked cast: E to E & Any
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/Utils.kt: (241, 12) Condition 'locks==null' is always 'false'
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/Utils.kt: (243, 12) Condition 'locks==null' is always 'false'
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/Utils.kt: (269, 12) Condition 'locks==null' is always 'false'
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/Utils.kt: (277, 12) Condition 'locks==null' is always 'false'
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/Utils.kt: (305, 12) Condition 'locks==null' is always 'false'
+[INFO] 
+[INFO] --- resources:2.7:resources (default-resources) @ mapdb ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] skip non existing resourceDirectory /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.3:compile (default-compile) @ mapdb ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 76 source files to /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/target/classes
+[INFO] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/volume/Volume.java: Some input files use or override a deprecated API that is marked for removal.
+[INFO] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/volume/Volume.java: Recompile with -Xlint:removal for details.
+[INFO] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/serializer/SerializerEightByte.java: Some input files use unchecked or unsafe operations.
+[INFO] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/main/java/org/mapdb/serializer/SerializerEightByte.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- kotlin:1.9.25:test-compile (test-compile) @ mapdb ---
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/BTreeMapParTest.kt: (25, 123) 'make(): BTreeMap<K, V>' is deprecated. use createOrOpen() method
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/BTreeMapParTest.kt: (27, 13) Variable 't' is never used
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/BTreeMapParTest.kt: (28, 13) Variable 'counter' is never used
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/BTreeMapTest.kt: (27, 76) This cast can never succeed
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/BTreeMapTest.kt: (31, 71) This cast can never succeed
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/BTreeMapTest.kt: (34, 67) This cast can never succeed
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/BTreeMapTest.kt: (40, 31) This cast can never succeed
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/BTreeMapTest.kt: (646, 43) Unchecked cast: Any! to Array<Any>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/BTreeMapTest.kt: (697, 44) Unchecked cast: Any! to Array<Any>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/BTreeMapTest.kt: (700, 44) Unchecked cast: Any! to Array<Any>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/BTreeMapTest.kt: (703, 44) Unchecked cast: Any! to Array<Any>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/BTreeMapTest.kt: (754, 44) Unchecked cast: Any! to Array<Any>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/BTreeMapTest.kt: (757, 44) Unchecked cast: Any! to Array<Any>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/BTreeMapTest.kt: (760, 44) Unchecked cast: Any! to Array<Any>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/BTreeMapTest.kt: (778, 45) Unchecked cast: Any! to Array<Any>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/BTreeMapTest.kt: (839, 39) No cast needed
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/BTreeMapTest.kt: (841, 60) Unchecked cast: Any! to Array<Any>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/BTreeMapTest.kt: (845, 41) Unchecked cast: Any! to Array<Any>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/BTreeMapTest.kt: (893, 23) Parameter 'a' is never used, could be renamed to _
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/BTreeMapTest.kt: (938, 70) Unchecked cast: BTreeMap<out Any?, out Any?> to MutableMap<Int, Array<String?>>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/BTreeMapTest.kt: (957, 68) Unchecked cast: BTreeMap<out Any?, out Any?> to NavigableMap<Int, String>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/BTreeMapTest.kt: (972, 49) Unnecessary non-null assertion (!!) on a non-null receiver of type (Mutable)Map.(Mutable)Entry<Int!, String!>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/BTreeMapTest.kt: (985, 45) Unnecessary non-null assertion (!!) on a non-null receiver of type (Mutable)Map.(Mutable)Entry<Int!, String!>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/BTreeMapTest.kt: (1004, 45) Unchecked cast: BTreeMap<out Any?, out Any?> to NavigableMap<String, String>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/BTreeMapTest.kt: (1037, 87) 'getter for id: Long' is deprecated. Deprecated in Java
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/BTreeMapTest.kt: (1268, 36) 'deleteFilesAfterClose(): DBMaker.Maker' is deprecated. method renamed to `fileDeleteAfterClose()`
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/BTreeMapTest.kt: (1309, 34) Unchecked cast: BTreeMap<Long!, ByteArray!> to Map<Long, ByteArray>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/BTreeMapTest.kt: (1309, 37) This class shouldn't be used in Kotlin. Use kotlin.collections.Map or kotlin.collections.MutableMap instead.
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/BTreeMapTest.kt: (1321, 66) Unchecked cast: NavigableSet<out Any?> to BTreeMapJava.KeySet<Int>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/BTreeMapTest.kt: (1329, 69) Unchecked cast: BTreeMap<out Any?, out Any?> to MutableMap<Any?, Any?>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/BTreeMapTest.kt: (1336, 69) Unchecked cast: BTreeMap<out Any?, out Any?> to MutableMap<Any, Any?>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/BTreeMapTest.kt: (1342, 69) Unchecked cast: BTreeMap<out Any?, out Any?> to MutableMap<Any, Any>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/BTreeMap_ConcurrentMap_GuavaTest.kt: (56, 57) Unchecked cast: GroupSerializer<(raw) Any!>! to GroupSerializer<Int>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/BTreeMap_ConcurrentMap_GuavaTest.kt: (71, 57) Unchecked cast: GroupSerializer<(raw) Any!>! to GroupSerializer<String>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/BTreeMap_ConcurrentMap_GuavaTest.kt: (74, 78) Unchecked cast: GroupSerializer<(raw) Any!>! to Comparator<Int>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/BTreeMap_ConcurrentMap_GuavaTest.kt: (91, 5) 'open' has no effect in a final class
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/BTreeMap_ConcurrentMap_GuavaTest.kt: (92, 32) Unchecked cast: ConcurrentMap<Any?, Any?> to ConcurrentMap<Int?, String?>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/BTreeMap_ConcurrentSkipListMapTest_JSR166Test.kt: (21, 31) Unchecked cast: ConcurrentNavigableMap<Int, String> to ConcurrentNavigableMap<Int, Int>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/BTreeMap_HashMap_JSR166Test.kt: (19, 32) Unchecked cast: ConcurrentMap<Any?, Any?> to ConcurrentMap<Int?, String?>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/BTreeMap_SortedMap_GuavaTest.kt: (35, 5) 'open' has no effect in a final class
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/BTreeMap_SortedMap_GuavaTest.kt: (36, 32) Unchecked cast: ConcurrentMap<Any?, Any?> to NavigableMap<Int?, String?>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/DBMakerTest.kt: (17, 47) 'none(): ExpectedException!' is deprecated. Deprecated in Java
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/DBMakerTest.kt: (189, 13) Variable 'db1' is never used
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/DBMakerTest.kt: (195, 13) Variable 'db1' is never used
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/DBMakerTest.kt: (201, 13) Variable 'db1' is never used
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/DBMakerTest.kt: (207, 13) Variable 'db1' is never used
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/DBMakerTest.kt: (213, 13) Variable 'db1' is never used
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/DBMakerTest.kt: (219, 13) Variable 'db1' is never used
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/DBSerTest.kt: (16, 31) This cast can never succeed
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/DBSerTest.kt: (26, 46) Unchecked cast: HTreeMap<out Any?, out Any?> to MutableMap<Any, Any>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/DBSerTest.kt: (32, 40) Unchecked cast: HTreeMap<out Any?, out Any?> to MutableMap<Any, Any>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/DBSerTest.kt: (44, 50) Unchecked cast: Any? to E
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/DBTest.kt: (24, 71) This cast can never succeed
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/DBTest.kt: (29, 41) This cast can never succeed
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/DBTest.kt: (457, 68) 'make(): NavigableSet<E>' is deprecated. use createOrOpen() method
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/DBTest.kt: (471, 68) 'make(): HTreeMap.KeySet<E>' is deprecated. use createOrOpen() method
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/DBTest.kt: (859, 50) 'make(): IndexTreeLongLongMap' is deprecated. use createOrOpen() method
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/DBTest.kt: (869, 95) 'make(): IndexTreeLongLongMap' is deprecated. use createOrOpen() method
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/DBTest.kt: (895, 83) 'make(): IndexTreeList<E>' is deprecated. use createOrOpen() method
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/DBTest.kt: (905, 108) 'make(): IndexTreeList<E>' is deprecated. use createOrOpen() method
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/DBTest.kt: (912, 46) Unchecked cast: IndexTreeList<Any?> to IndexTreeList<Int>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/DBTest.kt: (933, 27) 'make(): E' is deprecated. use createOrOpen() method
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/DBTest.kt: (934, 34) 'make(): E' is deprecated. use createOrOpen() method
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/DBTest.kt: (937, 23) 'make(): E' is deprecated. use createOrOpen() method
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/DBTest.kt: (946, 34) 'make(): E' is deprecated. use createOrOpen() method
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/DBTest.kt: (968, 37) 'make(): BTreeMap<K, V>' is deprecated. use createOrOpen() method
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/DBTest.kt: (969, 37) 'make(): NavigableSet<E>' is deprecated. use createOrOpen() method
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/DBTest.kt: (970, 37) 'make(): HTreeMap<K, V>' is deprecated. use createOrOpen() method
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/DBTest.kt: (971, 37) 'make(): HTreeMap.KeySet<E>' is deprecated. use createOrOpen() method
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/DBTest.kt: (973, 43) 'make(): Atomic.Boolean' is deprecated. use createOrOpen() method
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/DBTest.kt: (974, 43) 'make(): Atomic.Integer' is deprecated. use createOrOpen() method
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/DBTest.kt: (975, 39) 'make(): Atomic.Var<E>' is deprecated. use createOrOpen() method
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/DBTest.kt: (976, 42) 'make(): Atomic.String' is deprecated. use createOrOpen() method
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/DBTest.kt: (977, 40) 'make(): Atomic.Long' is deprecated. use createOrOpen() method
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/DBTest.kt: (979, 43) 'make(): IndexTreeList<E>' is deprecated. use createOrOpen() method
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/DBTest.kt: (980, 50) 'make(): IndexTreeLongLongMap' is deprecated. use createOrOpen() method
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/DBTest.kt: (1035, 49) 'deleteFilesAfterClose(): DBMaker.Maker' is deprecated. method renamed to `fileDeleteAfterClose()`
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/DBTest.kt: (1045, 13) Variable 'hashmap' is never used
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/DBTest.kt: (1047, 17) Variable 'treemap' is never used
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/DBTest.kt: (1056, 31) This cast can never succeed
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/DBTest.kt: (1119, 100) This cast can never succeed
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/DBTest.kt: (1180, 37) Parameter 'i' is never used
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/HTreeMapExpirationTest.kt: (224, 43) Unnecessary non-null assertion (!!) on a non-null receiver of type Int
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/HTreeMapExpirationTest.kt: (246, 13) Variable 'store' is never used
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/HTreeMapTest.kt: (16, 76) This cast can never succeed
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/HTreeMapTest.kt: (19, 67) This cast can never succeed
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/HTreeMapTest.kt: (26, 32) This cast can never succeed
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/HTreeMapTest.kt: (33, 32) This cast can never succeed
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/HTreeMapTest.kt: (37, 80) Unchecked cast: GroupSerializer<(raw) Any!>! to Serializer<ByteArray>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/HTreeMapTest.kt: (210, 47) Unnecessary non-null assertion (!!) on a non-null receiver of type Int
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/HTreeMapTest.kt: (223, 61) Parameter 'key' is never used, could be renamed to _
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/HTreeMapTest.kt: (223, 66) Parameter 'oldVal' is never used, could be renamed to _
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/HTreeMapTest.kt: (223, 74) Parameter 'newVal' is never used, could be renamed to _
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/HTreeMapTest.kt: (223, 82) Parameter 'triggered' is never used, could be renamed to _
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/HTreeMapTest.kt: (224, 39) Unnecessary non-null assertion (!!) on a non-null receiver of type Array<ReadWriteLock?>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/HTreeMapTest.kt: (234, 16) Unnecessary non-null assertion (!!) on a non-null receiver of type HTreeMap<String, String>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/HTreeMapTest.kt: (234, 34) Unnecessary non-null assertion (!!) on a non-null receiver of type HTreeMap<String, String>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/HTreeMapTest.kt: (340, 29) The corresponding parameter in the supertype 'Serializable' is named 'other'. This may cause problems when calling this function with named arguments.
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/HTreeMap_GuavaTest.kt: (108, 5) 'open' has no effect in a final class
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/HTreeMap_GuavaTest.kt: (109, 32) Unchecked cast: ConcurrentMap<Any?, Any?> to ConcurrentMap<Int?, String?>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/HTreeMap_JSR166Test.kt: (19, 32) Unchecked cast: ConcurrentMap<Any?, Any?> to ConcurrentMap<Int?, String?>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/PumpTest.kt: (10, 76) This cast can never succeed
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/QueueLongTest.kt: (380, 13) Variable 'recid2' is never used
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/QueueLongTest.kt: (381, 13) Variable 'recid3' is never used
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/QueueLongTest.kt: (384, 53) Parameter 'node' is never used, could be renamed to _
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/QueueLongTest.kt: (405, 13) Variable 'recid2' is never used
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/QueueLongTest.kt: (408, 53) Parameter 'node' is never used, could be renamed to _
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/QueueLongTest.kt: (429, 53) Parameter 'node' is never used, could be renamed to _
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/QueueLongTest.kt: (441, 13) Variable 'recid1' is never used
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/QueueLongTest.kt: (442, 13) Variable 'recid2' is never used
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/QueueLongTest.kt: (443, 13) Variable 'recid3' is never used
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/QueueLongTest.kt: (455, 13) Variable 'recid1' is never used
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/QueueLongTest.kt: (456, 13) Variable 'recid2' is never used
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/QueueLongTest.kt: (457, 13) Variable 'recid3' is never used
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/QueueLongTest.kt: (464, 13) Variable 'recid1' is never used
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/QueueLongTest.kt: (465, 13) Variable 'recid2' is never used
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/QueueLongTest.kt: (466, 13) Variable 'recid3' is never used
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/SortedTableMapTest.kt: (53, 13) Variable 'map' is never used
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/SortedTableMapTest.kt: (227, 40) 'toInt(): Int' is deprecated. Conversion of Char to Number is deprecated. Use Char.code property instead.
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/SortedTableMapTest.kt: (232, 17) Name shadowed: vol
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/SortedTableMapTest.kt: (233, 17) Name shadowed: s
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/SortedTableMapTest.kt: (233, 17) Variable 's' is never used
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/StoreAccess.kt: (32, 63) This cast can never succeed
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/StoreAccess.kt: (42, 56) This cast can never succeed
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/StoreAccess.kt: (48, 27) This cast can never succeed
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/StoreAccess.kt: (53, 27) This cast can never succeed
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/StoreAccess.kt: (60, 27) This cast can never succeed
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/StoreAccess.kt: (67, 27) This cast can never succeed
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/StoreAccess.kt: (74, 32) This cast can never succeed
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/StoreAccess.kt: (80, 32) This cast can never succeed
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/StoreAccess.kt: (86, 42) This cast can never succeed
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/StoreAccess.kt: (92, 54) This cast can never succeed
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/StoreAccess.kt: (105, 39) This cast can never succeed
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/StoreAccess.kt: (111, 37) This cast can never succeed
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/StoreAccess.kt: (117, 37) This cast can never succeed
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/StoreAccess.kt: (123, 65) This cast can never succeed
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/StoreAccess.kt: (127, 69) This cast can never succeed
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/StoreAccess.kt: (132, 72) This cast can never succeed
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/StoreAccess.kt: (135, 73) This cast can never succeed
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/StoreAccess.kt: (139, 70) This cast can never succeed
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/StoreAccess.kt: (143, 61) This cast can never succeed
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/StoreAccess.kt: (148, 74) This cast can never succeed
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/StoreAccess.kt: (152, 72) This cast can never succeed
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/StoreDirectTest.kt: (102, 11) 'open' has no effect in a final class
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/StoreDirectTest.kt: (705, 40) 'toInt(): Int' is deprecated. Conversion of Char to Number is deprecated. Use Char.code property instead.
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/StoreDirect_LongStackAllocTest.kt: (84, 17) Name shadowed: size
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/StoreDirect_LongStackAllocTest.kt: (117, 41) Name shadowed: size
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/StoreReopenTest.kt: (113, 13) Variable 'recid' is never used
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/StoreTrivialTest.kt: (76, 13) Variable 'recid' is never used
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/StoreWALTest.kt: (61, 40) 'toInt(): Int' is deprecated. Conversion of Char to Number is deprecated. Use Char.code property instead.
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/StoreWALTest.kt: (68, 40) 'toInt(): Int' is deprecated. Conversion of Char to Number is deprecated. Use Char.code property instead.
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/TT.kt: (41, 13) Name shadowed: seed
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/TT.kt: (136, 41) Unchecked cast: E to E & Any
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/TT.kt: (149, 52) Unchecked cast: Any! to E
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/TT.kt: (154, 41) Unchecked cast: E to E & Any
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/TestWithTempDir.kt: (10, 1) Modifier 'open' is redundant because 'abstract' is present
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/UtilsTest.kt: (97, 23) Unnecessary non-null assertion (!!) on a non-null receiver of type ReadWriteLock
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/crash/CrashJVM.kt: (97, 53) 'newInstance(): T!' is deprecated. Deprecated in Java
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/crash/UnplugFileOutputStreamCrash.kt: (56, 13) The value 'ins.readLong()' assigned to 'var a: Long defined in org.mapdb.crash.main' is never used
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/serializer/SerializerTest.kt: (27, 41) Unchecked cast: Any? to E
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/serializer/SerializerTest.kt: (27, 50) Unchecked cast: Any? to E
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/serializer/SerializerTest.kt: (28, 45) Unchecked cast: Any? to E & Any
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/serializer/SerializerTest.kt: (28, 84) Unchecked cast: Any? to E & Any
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/serializer/SerializerTest.kt: (53, 49) Unchecked cast: E to E & Any
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/serializer/SerializerTest.kt: (53, 100) Unchecked cast: E to E & Any
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/serializer/SerializerTest.kt: (69, 41) Unchecked cast: E to E & Any
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/serializer/SerializerTest.kt: (102, 100) Unchecked cast: Serializer<E> to Comparator<Any>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/serializer/SerializerTest.kt: (135, 27) Unchecked cast: Any to E
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/serializer/SerializerTest.kt: (145, 66) Parameter 'i' is never used, could be renamed to _
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/serializer/SerializerTest.kt: (147, 109) Parameter 'i' is never used, could be renamed to _
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/serializer/SerializerTest.kt: (199, 35) Name shadowed: i
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/serializer/SerializerTest.kt: (220, 35) Name shadowed: i
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/serializer/SerializerTest.kt: (228, 30) Unchecked cast: Serializer<E> to GroupSerializer<Any>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/serializer/SerializerTest.kt: (253, 40) Name shadowed: i
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/serializer/SerializerTest.kt: (676, 29) The corresponding parameter in the supertype 'Serializable' is named 'other'. This may cause problems when calling this function with named arguments.
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/serializer/SerializerTest.kt: (681, 14) Names of the parameter #1 conflict in the following members of supertypes: 'public open fun equals(obj: Any?): Boolean defined in org.mapdb.serializer.Serializer_JAVA.CollidingObject, public open fun equals(other: Any?): Boolean defined in kotlin.Comparable, public open fun equals(other: Any?): Boolean defined in java.io.Serializable'. This may cause problems when calling this function with named arguments.
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/serializer/SerializerTest.kt: (682, 32) The corresponding parameter in the supertype 'Comparable' is named 'other'. This may cause problems when calling this function with named arguments.
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/serializer/SerializerTest.kt: (720, 29) The corresponding parameter in the supertype 'Serializable' is named 'other'. This may cause problems when calling this function with named arguments.
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/serializer/SerializerTest.kt: (725, 14) Names of the parameter #1 conflict in the following members of supertypes: 'public open fun equals(obj: Any?): Boolean defined in org.mapdb.serializer.Serializer_ELSA.CollidingObject, public open fun equals(other: Any?): Boolean defined in kotlin.Comparable, public open fun equals(other: Any?): Boolean defined in java.io.Serializable'. This may cause problems when calling this function with named arguments.
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/serializer/SerializerTest.kt: (726, 32) The corresponding parameter in the supertype 'Comparable' is named 'other'. This may cause problems when calling this function with named arguments.
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/serializer/SerializerTest.kt: (926, 65) Unchecked cast: GroupSerializer<String!>! to Serializer<Any>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/serializer/SerializerTest.kt: (929, 76) Unchecked cast: GroupSerializer<Int!>! to Serializer<Any>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/serializer/SerializerTest.kt: (943, 70) Unchecked cast: GroupSerializer<String!>! to Serializer<Any>
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/volume/FileLockTest.kt: (11, 13) Variable 'c' is never used
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/volume/FileLockTest.kt: (12, 13) Variable 'c2' is never used
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/volume/VolumeDoubleTest.kt: (40, 38) 'toInt(): Int' is deprecated. Conversion of Char to Number is deprecated. Use Char.code property instead.
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/volume/VolumeDoubleTest.kt: (43, 35) 'toLong(): Long' is deprecated. Conversion of Char to Number is deprecated. Use Char.code property instead.
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/volume/VolumeTest.kt: (20, 8) This class shouldn't be used in Kotlin. Use kotlin.Byte instead.
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/volume/VolumeTest.kt: (30, 67) Parameter 'file' is never used, could be renamed to _
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/volume/VolumeTest.kt: (32, 67) Parameter 'file' is never used, could be renamed to _
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/volume/VolumeTest.kt: (41, 26) Parameter 'file' is never used, could be renamed to _
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/volume/VolumeTest.kt: (42, 26) Parameter 'file' is never used, could be renamed to _
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/volume/VolumeTest.kt: (43, 26) Parameter 'file' is never used, could be renamed to _
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/volume/VolumeTest.kt: (48, 26) Parameter 'file' is never used, could be renamed to _
+[WARNING] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/volume/VolumeTest.kt: (206, 17) Variable 'v2' is never used
+[INFO] 
+[INFO] --- resources:2.7:testResources (default-testResources) @ mapdb ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] skip non existing resourceDirectory /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.3:testCompile (default-testCompile) @ mapdb ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 85 source files to /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/target/test-classes
+[INFO] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/issues/Issue743Test.java: Some input files use or override a deprecated API.
+[INFO] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/issues/Issue743Test.java: Recompile with -Xlint:deprecation for details.
+[INFO] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/jsr166Tests/JSR166TestCase.java: Some input files use or override a deprecated API that is marked for removal.
+[INFO] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/jsr166Tests/JSR166TestCase.java: Recompile with -Xlint:removal for details.
+[INFO] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/issues/Issue743Test.java: Some input files use unchecked or unsafe operations.
+[INFO] /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/src/test/java/org/mapdb/issues/Issue743Test.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- surefire:2.19:test (default-test) @ mapdb ---
+
+-------------------------------------------------------
+ T E S T S
+-------------------------------------------------------
+Running org.mapdb.IndexTreeLongLongMapTest$GSLongLongHashMapKeyValuesViewTest
+Tests run: 96, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.408 sec - in org.mapdb.IndexTreeLongLongMapTest$GSLongLongHashMapKeyValuesViewTest
+Running [0]
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 10.043 sec - in [0]
+Running org.mapdb.IndexTreeListJavaTest
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.294 sec - in org.mapdb.IndexTreeListJavaTest
+Running [2]
+Tests run: 44, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.651 sec - in [2]
+Running org.mapdb.IndexTreeLongLongMapTest$GSHashMapTest
+Tests run: 75, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.981 sec - in org.mapdb.IndexTreeLongLongMapTest$GSHashMapTest
+Running org.mapdb.SortedTableMap_ConcurrentSkipListSubMapTest_JSR166Test
+Tests run: 90, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.063 sec - in org.mapdb.SortedTableMap_ConcurrentSkipListSubMapTest_JSR166Test

@@ -1,0 +1,26 @@
+JUnit version 4.13.2
+.E.E.E
+Time: 0.086
+There were 3 failures:
+1) partialLiteralWritePropagatesFailureAndStopsUsingDestination[completedChunks0](org.json.junit.JSONObjectWriterFailureTest)
+java.lang.AssertionError: The destination's original IOException must reach the caller unchanged expected same:<java.io.IOException: Destination stopped after 18 characters> was not:<java.io.IOException: Wrapped destination failure>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotSame(Assert.java:829)
+	at org.junit.Assert.assertSame(Assert.java:772)
+	at org.json.junit.JSONObjectWriterFailureTest.partialLiteralWritePropagatesFailureAndStopsUsingDestination(JSONObjectWriterFailureTest.java:68)
+2) partialLiteralWritePropagatesFailureAndStopsUsingDestination[completedChunks1](org.json.junit.JSONObjectWriterFailureTest)
+java.lang.AssertionError: The destination's original IOException must reach the caller unchanged expected same:<java.io.IOException: Destination stopped after 8210 characters> was not:<java.io.IOException: Wrapped destination failure>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotSame(Assert.java:829)
+	at org.junit.Assert.assertSame(Assert.java:772)
+	at org.json.junit.JSONObjectWriterFailureTest.partialLiteralWritePropagatesFailureAndStopsUsingDestination(JSONObjectWriterFailureTest.java:68)
+3) partialLiteralWritePropagatesFailureAndStopsUsingDestination[completedChunks2](org.json.junit.JSONObjectWriterFailureTest)
+java.lang.AssertionError: The destination's original IOException must reach the caller unchanged expected same:<java.io.IOException: Destination stopped after 16402 characters> was not:<java.io.IOException: Wrapped destination failure>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotSame(Assert.java:829)
+	at org.junit.Assert.assertSame(Assert.java:772)
+	at org.json.junit.JSONObjectWriterFailureTest.partialLiteralWritePropagatesFailureAndStopsUsingDestination(JSONObjectWriterFailureTest.java:68)
+
+FAILURES!!!
+Tests run: 3,  Failures: 3
+

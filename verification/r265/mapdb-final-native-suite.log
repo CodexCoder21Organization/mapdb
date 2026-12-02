@@ -1,0 +1,407 @@
+[INFO] Scanning for projects...
+[WARNING] Ignoring incompatible plugin version 4.0.0-beta-3: The plugin org.apache.maven.plugins:maven-install-plugin:4.0.0-beta-3 requires Maven version 4.0.0-rc-6
+[INFO] Latest version of plugin org.apache.maven.plugins:maven-install-plugin failed compatibility check
+[INFO] Looking for compatible RELEASE version of plugin org.apache.maven.plugins:maven-install-plugin
+[WARNING] Ignoring incompatible plugin version 4.0.0-beta-2: The plugin org.apache.maven.plugins:maven-install-plugin:4.0.0-beta-2 requires Maven version 4.0.0-rc-2
+[WARNING] Ignoring incompatible plugin version 4.0.0-beta-1: The plugin org.apache.maven.plugins:maven-install-plugin:4.0.0-beta-1 requires Maven version 4.0.0-beta-3
+[INFO] Selected plugin org.apache.maven.plugins:maven-install-plugin:3.2.0
+[WARNING] Ignoring incompatible plugin version 4.0.0-beta-3: The plugin org.apache.maven.plugins:maven-deploy-plugin:4.0.0-beta-3 requires Maven version 4.0.0-rc-6
+[INFO] Latest version of plugin org.apache.maven.plugins:maven-deploy-plugin failed compatibility check
+[INFO] Looking for compatible RELEASE version of plugin org.apache.maven.plugins:maven-deploy-plugin
+[WARNING] Ignoring incompatible plugin version 4.0.0-beta-2: The plugin org.apache.maven.plugins:maven-deploy-plugin:4.0.0-beta-2 requires Maven version 4.0.0-rc-2
+[WARNING] Ignoring incompatible plugin version 4.0.0-beta-1: The plugin org.apache.maven.plugins:maven-deploy-plugin:4.0.0-beta-1 requires Maven version 4.0.0-beta-3
+[INFO] Selected plugin org.apache.maven.plugins:maven-deploy-plugin:3.2.0
+[INFO] 
+[INFO] --------------------------< org.mapdb:mapdb >---------------------------
+[INFO] Building mapdb 3.1.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO] 
+[INFO] --- surefire:2.19:test (default-cli) @ mapdb ---
+
+-------------------------------------------------------
+ T E S T S
+-------------------------------------------------------
+Running [0]
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 20.168 sec - in [0]
+Running org.mapdb.IndexTreeLongLongMapTest$GSLongLongHashMapKeyValuesViewTest
+Tests run: 96, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.06 sec - in org.mapdb.IndexTreeLongLongMapTest$GSLongLongHashMapKeyValuesViewTest
+Running org.mapdb.IndexTreeListJavaTest
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.174 sec - in org.mapdb.IndexTreeListJavaTest
+Running [2]
+Tests run: 44, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.26 sec - in [2]
+Running org.mapdb.IndexTreeLongLongMapTest$GSHashMapTest
+Tests run: 75, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.117 sec - in org.mapdb.IndexTreeLongLongMapTest$GSHashMapTest
+Running org.mapdb.SortedTableMap_ConcurrentSkipListSubMapTest_JSR166Test
+Tests run: 90, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.106 sec - in org.mapdb.SortedTableMap_ConcurrentSkipListSubMapTest_JSR166Test
+Running org.mapdb.SortedTableMapTest
+Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 67.938 sec - in org.mapdb.SortedTableMapTest
+Running [0]
+Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.128 sec - in [0]
+Running org.mapdb.WriteAheadLogTest
+Dec 02, 2026 5:20:47 AM org.mapdb.WriteAheadLog skipRollbacks
+INFO: Skip incomplete WAL
+Dec 02, 2026 5:20:47 AM org.mapdb.WriteAheadLog skipRollbacks
+INFO: Skip incomplete WAL
+Dec 02, 2026 5:21:05 AM org.mapdb.WriteAheadLog skipRollbacks
+INFO: Skip incomplete WAL
+Tests run: 20, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 28.495 sec - in org.mapdb.WriteAheadLogTest
+Running [originalHash]
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.026 sec - in [originalHash]
+Running org.mapdb.BTreeMapParTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 sec - in org.mapdb.BTreeMapParTest
+Running org.mapdb.BTreeMapTest
+Tests run: 51, Failures: 0, Errors: 0, Skipped: 2, Time elapsed: 45.95 sec - in org.mapdb.BTreeMapTest
+Running org.mapdb.MapModificationListenerTest$HTreeMapModListenerTest
+Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.142 sec - in org.mapdb.MapModificationListenerTest$HTreeMapModListenerTest
+Running [originalHash]
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 sec - in [originalHash]
+Running org.mapdb.PumpTest
+Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.523 sec - in org.mapdb.PumpTest
+Running org.mapdb.IndexTreeLongLongMapTest$GSLongLongHashMapKeysViewTest
+Tests run: 41, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.067 sec - in org.mapdb.IndexTreeLongLongMapTest$GSLongLongHashMapKeysViewTest
+Running org.mapdb.ClosedThrowsExceptionTest$Def
+Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.343 sec - in org.mapdb.ClosedThrowsExceptionTest$Def
+Running org.mapdb.DataOutput2Test
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 sec - in org.mapdb.DataOutput2Test
+Running [originalHash/mode2]
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.235 sec - in [originalHash/mode2]
+Running org.mapdb.HTreeMapTest
+Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.991 sec - in org.mapdb.HTreeMapTest
+Running org.mapdb.UtilsTest
+Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.56 sec - in org.mapdb.UtilsTest
+Running org.mapdb.serializer.Serializer_FLOAT_ARRAY
+Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.165 sec - in org.mapdb.serializer.Serializer_FLOAT_ARRAY
+Running org.mapdb.serializer.Serializer_DOUBLE_ARRAY
+Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.233 sec - in org.mapdb.serializer.Serializer_DOUBLE_ARRAY
+Running org.mapdb.serializer.Serializer_STRING_DELTA2
+Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 29.373 sec - in org.mapdb.serializer.Serializer_STRING_DELTA2
+Running org.mapdb.serializer.Serializer_DOUBLE
+Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.506 sec - in org.mapdb.serializer.Serializer_DOUBLE
+Running org.mapdb.serializer.SerializerStringSearchAllocationTest
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 19.899 sec - in org.mapdb.serializer.SerializerStringSearchAllocationTest
+Running org.mapdb.serializer.Serializer_UUID
+Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.801 sec - in org.mapdb.serializer.Serializer_UUID
+Running org.mapdb.serializer.Serializer_BYTE_ARRAY_DELTA2
+Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 21.196 sec - in org.mapdb.serializer.Serializer_BYTE_ARRAY_DELTA2
+Running [2]
+Tests run: 82, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.712 sec - in [2]
+Running org.mapdb.serializer.Serializer_SHORT
+Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.479 sec - in org.mapdb.serializer.Serializer_SHORT
+Running org.mapdb.serializer.Serializer_INT_ARRAY
+Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 12.207 sec - in org.mapdb.serializer.Serializer_INT_ARRAY
+Running org.mapdb.serializer.Serializer_LONG_ARRAY
+Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.426 sec - in org.mapdb.serializer.Serializer_LONG_ARRAY
+Running [0]
+Tests run: 44, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 45.453 sec - in [0]
+Running org.mapdb.serializer.Serializer_Array
+Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 48.542 sec - in org.mapdb.serializer.Serializer_Array
+Running org.mapdb.serializer.Serializer_JAVA
+Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.918 sec - in org.mapdb.serializer.Serializer_JAVA
+Running [2]
+Tests run: 90, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.018 sec - in [2]
+Running org.mapdb.serializer.Serializer_FLOAT
+Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.707 sec - in org.mapdb.serializer.Serializer_FLOAT
+Running org.mapdb.serializer.Serializer_BYTE
+Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.205 sec - in org.mapdb.serializer.Serializer_BYTE
+Running org.mapdb.serializer.Serializer_STRING_ASCII
+Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.752 sec - in org.mapdb.serializer.Serializer_STRING_ASCII
+Running org.mapdb.serializer.Serializer_BYTE_ARRAY_DELTA
+Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.351 sec - in org.mapdb.serializer.Serializer_BYTE_ARRAY_DELTA
+Running [335]
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 sec - in [335]
+Running org.mapdb.serializer.Serializer_INTEGER_PACKED
+Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.143 sec - in org.mapdb.serializer.Serializer_INTEGER_PACKED
+Running org.mapdb.serializer.Serializer_INTEGER
+Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.498 sec - in org.mapdb.serializer.Serializer_INTEGER
+Running org.mapdb.serializer.Serializer_STRING_INTERN
+Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.709 sec - in org.mapdb.serializer.Serializer_STRING_INTERN
+Running org.mapdb.serializer.Serializer_DeltaArray
+Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 54.225 sec - in org.mapdb.serializer.Serializer_DeltaArray
+Running org.mapdb.serializer.SerializerUtilsTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 sec - in org.mapdb.serializer.SerializerUtilsTest
+Running org.mapdb.serializer.Serializer_INTEGER_DELTA
+Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.679 sec - in org.mapdb.serializer.Serializer_INTEGER_DELTA
+Running org.mapdb.serializer.SerializerStringSubclassSearchTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 sec - in org.mapdb.serializer.SerializerStringSubclassSearchTest
+Running org.mapdb.serializer.Serializer_STRINGXXHASH
+Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.643 sec - in org.mapdb.serializer.Serializer_STRINGXXHASH
+Running org.mapdb.serializer.Serializer_BIG_DECIMAL
+Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.748 sec - in org.mapdb.serializer.Serializer_BIG_DECIMAL
+Running org.mapdb.serializer.SerializerCompressionWrapperTest
+Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.832 sec - in org.mapdb.serializer.SerializerCompressionWrapperTest
+Running org.mapdb.serializer.Serializer_DB_default
+Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.072 sec - in org.mapdb.serializer.Serializer_DB_default
+Running org.mapdb.serializer.Serializer_CHAR
+Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.624 sec - in org.mapdb.serializer.Serializer_CHAR
+Running org.mapdb.serializer.Serializer_RECID
+Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.011 sec - in org.mapdb.serializer.Serializer_RECID
+Running org.mapdb.serializer.Serializer_ELSA
+Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.858 sec - in org.mapdb.serializer.Serializer_ELSA
+Running org.mapdb.serializer.Serializer_LONG_PACKED
+Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.346 sec - in org.mapdb.serializer.Serializer_LONG_PACKED
+Running org.mapdb.serializer.Serializer_STRING_NOSIZE
+Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 sec - in org.mapdb.serializer.Serializer_STRING_NOSIZE
+Running org.mapdb.serializer.Serializer_DeflateWrapperTest
+Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.17 sec - in org.mapdb.serializer.Serializer_DeflateWrapperTest
+Running org.mapdb.serializer.Serializer_SHORT_ARRAY
+Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.514 sec - in org.mapdb.serializer.Serializer_SHORT_ARRAY
+Running org.mapdb.serializer.Serializer_BOOLEAN
+Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.329 sec - in org.mapdb.serializer.Serializer_BOOLEAN
+Running org.mapdb.serializer.Serializer_BYTE_ARRAY_NOSIZE
+Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 sec - in org.mapdb.serializer.Serializer_BYTE_ARRAY_NOSIZE
+Running org.mapdb.serializer.Serializer_RECID_ARRAY
+Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 11.516 sec - in org.mapdb.serializer.Serializer_RECID_ARRAY
+Running org.mapdb.serializer.Serializer_CHAR_ARRAY
+Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.058 sec - in org.mapdb.serializer.Serializer_CHAR_ARRAY
+Running org.mapdb.serializer.Serializer_ArrayTuple
+Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.696 sec - in org.mapdb.serializer.Serializer_ArrayTuple
+Running org.mapdb.serializer.SerializerArrayTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 sec - in org.mapdb.serializer.SerializerArrayTest
+Running org.mapdb.serializer.BTreeKeySerializerTest
+Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.429 sec - in org.mapdb.serializer.BTreeKeySerializerTest
+Running org.mapdb.serializer.Serializer_BYTE_ARRAY
+Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.808 sec - in org.mapdb.serializer.Serializer_BYTE_ARRAY
+Running org.mapdb.serializer.Serializer_LONG
+Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.569 sec - in org.mapdb.serializer.Serializer_LONG
+Running org.mapdb.serializer.Serializer_LONG_DELTA
+Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.223 sec - in org.mapdb.serializer.Serializer_LONG_DELTA
+Running org.mapdb.serializer.Serializer_STRING
+Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.712 sec - in org.mapdb.serializer.Serializer_STRING
+Running org.mapdb.serializer.Serializer_STRING_DELTA
+Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.777 sec - in org.mapdb.serializer.Serializer_STRING_DELTA
+Running org.mapdb.serializer.Serializer_DATE
+Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.983 sec - in org.mapdb.serializer.Serializer_DATE
+Running org.mapdb.serializer.Serializer_BIG_INTEGER
+Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.846 sec - in org.mapdb.serializer.Serializer_BIG_INTEGER
+Running org.mapdb.IndexTreeLongLongMapTest$GSLongLongHashMapKeySetTest
+Tests run: 63, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.165 sec - in org.mapdb.IndexTreeLongLongMapTest$GSLongLongHashMapKeySetTest
+Running org.mapdb.JavaMethodsTest
+Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 sec - in org.mapdb.JavaMethodsTest
+Running org.mapdb.crash.CrashJVMTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.261 sec - in org.mapdb.crash.CrashJVMTest
+Running org.mapdb.crash.CrashJVMTestFail
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.172 sec - in org.mapdb.crash.CrashJVMTestFail
+Running org.mapdb.crash.WALCrashTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.023 sec - in org.mapdb.crash.WALCrashTest
+Running org.mapdb.crash.WALStreamCrashTest
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.068 sec - in org.mapdb.crash.WALStreamCrashTest
+Running org.mapdb.crash.WALChannelCrashTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.046 sec - in org.mapdb.crash.WALChannelCrashTest
+Running org.mapdb.crash.StoreTrivialCrashTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.067 sec - in org.mapdb.crash.StoreTrivialCrashTest
+Running org.mapdb.DataIOTest
+Tests run: 25, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.646 sec - in org.mapdb.DataIOTest
+Running org.mapdb.HTreeSetTest
+Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.038 sec - in org.mapdb.HTreeSetTest
+Running org.mapdb.crash.StoreWALCrashTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.084 sec - in org.mapdb.crash.StoreWALCrashTest
+Running org.mapdb.MapExtraTest$HTreeMapExtraTest
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.025 sec - in org.mapdb.MapExtraTest$HTreeMapExtraTest
+Running org.mapdb.SortedTableMap_ConcurrentMap_Guava
+Tests run: 80, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.404 sec - in org.mapdb.SortedTableMap_ConcurrentMap_Guava
+Running org.mapdb.DBMakerTest
+Tests run: 22, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.938 sec - in org.mapdb.DBMakerTest
+Running org.mapdb.CCTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 sec - in org.mapdb.CCTest
+Running org.mapdb.HTreeMapExpirationTest
+Tests run: 20, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 12.18 sec - in org.mapdb.HTreeMapExpirationTest
+Running org.mapdb.BrokenDBTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.042 sec - in org.mapdb.BrokenDBTest
+Running org.mapdb.StoreWALTest
+Dec 02, 2026 5:28:49 AM org.mapdb.StoreDirectAbstract fileHeaderCheck
+WARNING: Header checksum broken. Store was not closed correctly and might be corrupted. Use `DBMaker.checksumHeaderBypass()` to recover your data. Use clean shutdown or enable transactions to protect the store in the future.
+Tests run: 67, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 31.249 sec - in org.mapdb.StoreWALTest
+Running org.mapdb.StoreTrivialTest
+Tests run: 40, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.515 sec - in org.mapdb.StoreTrivialTest
+Running org.mapdb.MapModificationListenerTest$BTreeMapModListenerTest
+Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.01 sec - in org.mapdb.MapModificationListenerTest$BTreeMapModListenerTest
+Running org.mapdb.IndexTreeLongLongMapTest$GSLongLongHashMapValuesTest
+Tests run: 62, Failures: 0, Errors: 0, Skipped: 2, Time elapsed: 0.024 sec - in org.mapdb.IndexTreeLongLongMapTest$GSLongLongHashMapValuesTest
+Running org.mapdb.SortedTableMap_ConcurrentSkipListMapTest_JSR166Test
+Tests run: 58, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0.247 sec - in org.mapdb.SortedTableMap_ConcurrentSkipListMapTest_JSR166Test
+Running org.mapdb.issues.Issue_815
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.428 sec - in org.mapdb.issues.Issue_815
+Running org.mapdb.issues.Issue776
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.025 sec - in org.mapdb.issues.Issue776
+Running org.mapdb.issues.Issue794
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.039 sec - in org.mapdb.issues.Issue794
+Running org.mapdb.issues.Issue800
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.045 sec - in org.mapdb.issues.Issue800
+Running org.mapdb.issues.Issue743Test
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 27.148 sec - in org.mapdb.issues.Issue743Test
+Running org.mapdb.issues.Issue841
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.041 sec - in org.mapdb.issues.Issue841
+Running org.mapdb.issues.Issue697
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.09 sec - in org.mapdb.issues.Issue697
+Running org.mapdb.issues.IssueFromDatumbox
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.471 sec - in org.mapdb.issues.IssueFromDatumbox
+Running org.mapdb.issues.Issue746Test
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.269 sec - in org.mapdb.issues.Issue746Test
+Running org.mapdb.issues.Issue418Test
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.217 sec - in org.mapdb.issues.Issue418Test
+Running org.mapdb.issues.Issues760_compact_thread_safe
+Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 15.973 sec - in org.mapdb.issues.Issues760_compact_thread_safe
+Running org.mapdb.DBSerTest
+Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.782 sec - in org.mapdb.DBSerTest
+Running org.mapdb.IndexTreeLongLongMapTest
+Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.051 sec - in org.mapdb.IndexTreeLongLongMapTest
+Running org.mapdb.BTreeSetTest
+Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.304 sec - in org.mapdb.BTreeSetTest
+Running org.mapdb.BTreeMapExtraTest
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.047 sec - in org.mapdb.BTreeMapExtraTest
+Running org.mapdb.HTreeMap_Expiration_Multithreaded
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 sec - in org.mapdb.HTreeMap_Expiration_Multithreaded
+Running org.mapdb.StoreHeapTest
+Tests run: 26, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.237 sec - in org.mapdb.StoreHeapTest
+Running org.mapdb.ClosedThrowsExceptionTest$NoCache
+Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.177 sec - in org.mapdb.ClosedThrowsExceptionTest$NoCache
+Running org.mapdb.DBTest
+Tests run: 71, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 12.318 sec - in org.mapdb.DBTest
+Running org.mapdb.StoreWALTxTest
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 sec - in org.mapdb.StoreWALTxTest
+Running org.mapdb.IndexTreeListTest
+Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 32.758 sec - in org.mapdb.IndexTreeListTest
+Running org.mapdb.QueueLongTest
+Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.2 sec - in org.mapdb.QueueLongTest
+Running org.mapdb.StoreDirectTest
+Dec 02, 2026 5:31:04 AM org.mapdb.StoreDirectAbstract fileHeaderCheck
+WARNING: Header checksum broken. Store was not closed correctly and might be corrupted. Use `DBMaker.checksumHeaderBypass()` to recover your data. Use clean shutdown or enable transactions to protect the store in the future.
+Tests run: 70, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 89.936 sec - in org.mapdb.StoreDirectTest
+Running org.mapdb.UseFromJava
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 sec - in org.mapdb.UseFromJava
+Running org.mapdb.volume.VolumeCrashTest
+Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.905 sec - in org.mapdb.volume.VolumeCrashTest
+Running org.mapdb.volume.VolumeTest
+Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.784 sec - in org.mapdb.volume.VolumeTest
+Running org.mapdb.volume.VolumeSyncCrashTest$FileChan
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.605 sec - in org.mapdb.volume.VolumeSyncCrashTest$FileChan
+Running org.mapdb.volume.VolumeSyncCrashTest$MMAP
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.228 sec - in org.mapdb.volume.VolumeSyncCrashTest$MMAP
+Running org.mapdb.volume.FileChannelCrashTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.114 sec - in org.mapdb.volume.FileChannelCrashTest
+Running org.mapdb.volume.VolumeSyncCrashTest$RAF
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.066 sec - in org.mapdb.volume.VolumeSyncCrashTest$RAF
+Running org.mapdb.volume.XXHashTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.034 sec - in org.mapdb.volume.XXHashTest
+Running org.mapdb.volume.FileLockTest
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.009 sec - in org.mapdb.volume.FileLockTest
+Running org.mapdb.volume.FileCrashTestr
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.571 sec - in org.mapdb.volume.FileCrashTestr
+Running org.mapdb.volume.RAFCrashtest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.118 sec - in org.mapdb.volume.RAFCrashtest
+Running org.mapdb.TTTest
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.053 sec - in org.mapdb.TTTest
+Running org.mapdb.BTreeKeySet_JSR166_ConcurrentSkipListSubSetTest
+Tests run: 63, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.787 sec - in org.mapdb.BTreeKeySet_JSR166_ConcurrentSkipListSubSetTest
+Running [0]
+Tests run: 80, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.644 sec - in [0]
+Running org.mapdb.BTreeKeySet_JSR166_ConcurrentSkipListSetTest
+Tests run: 35, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.935 sec - in org.mapdb.BTreeKeySet_JSR166_ConcurrentSkipListSetTest
+Running org.mapdb.IndexTreeList_JSR166Test
+Tests run: 41, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.086 sec - in org.mapdb.IndexTreeList_JSR166Test
+Running org.mapdb.BTreeMapNavigable2Test
+Tests run: 33, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.093 sec - in org.mapdb.BTreeMapNavigable2Test
+Running org.mapdb.AtomicIntegerTest
+Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.082 sec - in org.mapdb.AtomicIntegerTest
+Running org.mapdb.AtomicVarTest
+Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.022 sec - in org.mapdb.AtomicVarTest
+Running org.mapdb.BTreeMapNavigableTest
+Tests run: 18, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.113 sec - in org.mapdb.BTreeMapNavigableTest
+Running org.mapdb.BTreeMapExtendTest$Outside
+Tests run: 93, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.546 sec - in org.mapdb.BTreeMapExtendTest$Outside
+Running org.mapdb.BTreeMapNavigableSubMapInclusiveTest$Outside
+Tests run: 33, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.288 sec - in org.mapdb.BTreeMapNavigableSubMapInclusiveTest$Outside
+Running org.mapdb.BTreeMapSubSetTest
+Tests run: 50, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.83 sec - in org.mapdb.BTreeMapSubSetTest
+Running org.mapdb.HTreeSet_Harmony_Test
+Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.583 sec - in org.mapdb.HTreeSet_Harmony_Test
+Running org.mapdb.BTreeMapNavigable2Test$Outside
+Tests run: 33, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.307 sec - in org.mapdb.BTreeMapNavigable2Test$Outside
+Running org.mapdb.jsr166Tests.CopyOnWriteArraySetTest
+Tests run: 23, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.075 sec - in org.mapdb.jsr166Tests.CopyOnWriteArraySetTest
+Running org.mapdb.jsr166Tests.LinkedBlockingDequeTest$Bounded
+Tests run: 18, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.146 sec - in org.mapdb.jsr166Tests.LinkedBlockingDequeTest$Bounded
+Running org.mapdb.jsr166Tests.ArrayBlockingQueueTest$NonFair
+Tests run: 18, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.082 sec - in org.mapdb.jsr166Tests.ArrayBlockingQueueTest$NonFair
+Running org.mapdb.jsr166Tests.ArrayDequeTest
+Tests run: 60, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.093 sec - in org.mapdb.jsr166Tests.ArrayDequeTest
+Running org.mapdb.jsr166Tests.TreeMapTest
+Tests run: 44, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.772 sec - in org.mapdb.jsr166Tests.TreeMapTest
+Running org.mapdb.jsr166Tests.LinkedBlockingDequeTest$Unbounded
+Tests run: 18, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.077 sec - in org.mapdb.jsr166Tests.LinkedBlockingDequeTest$Unbounded
+Running org.mapdb.jsr166Tests.AbstractQueuedSynchronizerTest
+Tests run: 59, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.283 sec - in org.mapdb.jsr166Tests.AbstractQueuedSynchronizerTest
+Running org.mapdb.jsr166Tests.ConcurrentHashMap8Test
+Tests run: 87, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.313 sec - in org.mapdb.jsr166Tests.ConcurrentHashMap8Test
+Running org.mapdb.jsr166Tests.LinkedListTest
+Tests run: 46, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.039 sec - in org.mapdb.jsr166Tests.LinkedListTest
+Running org.mapdb.jsr166Tests.LinkedBlockingQueueTest$Bounded
+Tests run: 18, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.129 sec - in org.mapdb.jsr166Tests.LinkedBlockingQueueTest$Bounded
+Running org.mapdb.jsr166Tests.TreeSetTest
+Tests run: 41, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.175 sec - in org.mapdb.jsr166Tests.TreeSetTest
+Running org.mapdb.jsr166Tests.ArrayBlockingQueueTest
+Tests run: 49, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.254 sec - in org.mapdb.jsr166Tests.ArrayBlockingQueueTest
+Running org.mapdb.jsr166Tests.ArrayBlockingQueueTest$Fair
+Tests run: 18, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.095 sec - in org.mapdb.jsr166Tests.ArrayBlockingQueueTest$Fair
+Running org.mapdb.jsr166Tests.LinkedTransferQueueTest$Generic
+Tests run: 18, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.102 sec - in org.mapdb.jsr166Tests.LinkedTransferQueueTest$Generic
+Running org.mapdb.jsr166Tests.LinkedBlockingQueueTest
+Tests run: 49, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.272 sec - in org.mapdb.jsr166Tests.LinkedBlockingQueueTest
+Running org.mapdb.jsr166Tests.LinkedBlockingQueueTest$Unbounded
+Tests run: 18, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.086 sec - in org.mapdb.jsr166Tests.LinkedBlockingQueueTest$Unbounded
+Running org.mapdb.jsr166Tests.AbstractQueueTest
+Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 sec - in org.mapdb.jsr166Tests.AbstractQueueTest
+Running org.mapdb.jsr166Tests.TreeSubMapTest
+Tests run: 63, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.067 sec - in org.mapdb.jsr166Tests.TreeSubMapTest
+Running org.mapdb.jsr166Tests.TreeSubSetTest
+Tests run: 64, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.115 sec - in org.mapdb.jsr166Tests.TreeSubSetTest
+Running org.mapdb.jsr166Tests.ConcurrentLinkedDequeTest
+Tests run: 62, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.187 sec - in org.mapdb.jsr166Tests.ConcurrentLinkedDequeTest
+Running org.mapdb.jsr166Tests.ConcurrentLinkedQueueTest
+Tests run: 38, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.074 sec - in org.mapdb.jsr166Tests.ConcurrentLinkedQueueTest
+Running org.mapdb.jsr166Tests.LinkedBlockingDequeTest
+Tests run: 99, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.486 sec - in org.mapdb.jsr166Tests.LinkedBlockingDequeTest
+Running org.mapdb.AtomicLongTest
+Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.114 sec - in org.mapdb.AtomicLongTest
+Running org.mapdb.AtomicStringTest
+Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.071 sec - in org.mapdb.AtomicStringTest
+Running org.mapdb.BTreeMapNavigableTest$Outside
+Tests run: 18, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.144 sec - in org.mapdb.BTreeMapNavigableTest$Outside
+Running org.mapdb.BTreeMapExtendTest
+Tests run: 93, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.615 sec - in org.mapdb.BTreeMapExtendTest
+Running org.mapdb.BTreeMapNavigableSubMapInclusiveTest
+Tests run: 33, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.173 sec - in org.mapdb.BTreeMapNavigableSubMapInclusiveTest
+Running org.mapdb.BTreeSet3Test
+Tests run: 62, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.143 sec - in org.mapdb.BTreeSet3Test
+Running org.mapdb.BTreeMapNavigableSubMapExclusiveTest$Outside
+Tests run: 33, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.262 sec - in org.mapdb.BTreeMapNavigableSubMapExclusiveTest$Outside
+Running org.mapdb.BTreeSet_Harmony_Test
+Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.728 sec - in org.mapdb.BTreeSet_Harmony_Test
+Running org.mapdb.BTreeSet2Test
+Tests run: 35, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.413 sec - in org.mapdb.BTreeSet2Test
+Running org.mapdb.AtomicBooleanTest
+Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.142 sec - in org.mapdb.AtomicBooleanTest
+Running [0]
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.54 sec - in [0]
+Killed
+
+Results :
+
+Tests run: 3786, Failures: 0, Errors: 0, Skipped: 5
+
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  33:54 min
+[INFO] Finished at: 2026-12-02T05:51:58Z
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:2.19:test (default-cli) on project mapdb: Execution default-cli of goal org.apache.maven.plugins:maven-surefire-plugin:2.19:test failed: The forked VM terminated without properly saying goodbye. VM crash or System.exit called?
+[ERROR] Command was /bin/sh -c cd /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb && /usr/lib/jvm/temurin-21-jdk-amd64/bin/java -jar /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/target/surefire/surefirebooter16378020283670124428.jar /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/target/surefire/surefire11011056312102664277tmp /tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb/target/surefire/surefire_015482903227337605554tmp
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/PluginExecutionException

@@ -1,0 +1,34 @@
+[
+  {
+    "repo": "mapdb",
+    "status": "",
+    "stashes": "",
+    "local_only": "",
+    "worktrees": "/tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb  c3357ca1 [fix/r258-natural-string-search-work]",
+    "head": "c3357ca1e36f8e7d6a31e3a0786b77bf77eb1a8a"
+  },
+  {
+    "repo": "JSON-java",
+    "status": "",
+    "stashes": "",
+    "local_only": "",
+    "worktrees": "/tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/JSON-java  984fe4c [fix/bulk-string-token-reading]",
+    "head": "984fe4c054c1791c411bd52c12ec348e4fb337e3"
+  },
+  {
+    "repo": "mapdb-review",
+    "status": "",
+    "stashes": "",
+    "local_only": "",
+    "worktrees": "/tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/mapdb-review  c3357ca1 [fix/r258-natural-string-search-work]",
+    "head": "c3357ca1e36f8e7d6a31e3a0786b77bf77eb1a8a"
+  },
+  {
+    "repo": "json-review",
+    "status": "",
+    "stashes": "",
+    "local_only": "",
+    "worktrees": "/tmp/claude-1000/-code/c233dc56-9ea6-4584-8bf3-7ad236dd9d43/scratchpad/lanes/r265/workspace/json-review  984fe4c [fix/bulk-string-token-reading]",
+    "head": "984fe4c054c1791c411bd52c12ec348e4fb337e3"
+  }
+]
