@@ -1,0 +1,20 @@
+{
+  "mapdb-3.1.0.1.jar": {
+    "sha256": "3588d82a4415ab1788b2a28da46dac1940294e01ea5bf4593cf1eb4e1e2bf9dd",
+    "bytes": 671108
+  },
+  "mapdb-3.1.0.1-sources.jar": {
+    "sha256": "a7bcd2c2f19923bab100d47098200698f4a045369ad05fbcdd943c9cf9e4b825",
+    "bytes": 210436
+  },
+  "mapdb-3.1.0.1.pom": {
+    "sha256": "c624d53784af2f5f0906a297e1567ed1bf810c616e90df5953b1ca1066db8f95",
+    "bytes": 9576
+  },
+  "jarInspection": {
+    "bundleVersion": "3.1.0.1",
+    "embeddedMavenVersion": "3.1.0.1",
+    "classCount": 288,
+    "foreignClasses": []
+  }
+}

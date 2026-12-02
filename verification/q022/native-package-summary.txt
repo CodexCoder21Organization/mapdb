@@ -1,0 +1,18 @@
+[INFO] <<< source:2.4:test-jar (attach-sources) < generate-sources @ mapdb <<<
+[INFO] 
+[INFO] 
+[INFO] --- source:2.4:test-jar (attach-sources) @ mapdb ---
+[INFO] Building jar: /tmp/claude-501/-code/7c590676-1222-4570-a579-12730fd2689c/scratchpad/sweep/work/q022/workspace/mapdb/target/mapdb-3.1.0.1-test-sources.jar
+[INFO] 
+[INFO] <<< bundle:2.5.4:bundle (default-cli) < package @ mapdb <<<
+[INFO] 
+[INFO] 
+[INFO] --- bundle:2.5.4:bundle (default-cli) @ mapdb ---
+[INFO] 
+[INFO] --- source:2.4:jar-no-fork (default-cli) @ mapdb ---
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  06:24 min
+[INFO] Finished at: 2026-12-02T19:08:05Z
+[INFO] ------------------------------------------------------------------------
