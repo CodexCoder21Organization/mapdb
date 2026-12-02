@@ -45,19 +45,19 @@ public class SerializerStringNaturalSearchWorkTest {
             values[index] = new String(prefix) + (char) index;
         }
         Object stored = serializer.valueArrayFromArray(values);
-                long thread = Thread.currentThread().getId();
-                long before = bean.getThreadAllocatedBytes(thread);
-                int sum = 0;
-                for (int query = 0; query < 1024; query++) {
-                    String key = values[query % values.length];
-                    sum += mode == 0 ? serializer.valueArraySearch(stored, key)
-                            : serializer.valueArraySearch(stored, key,
-                            mode == 1 ? serializer : Comparator.<String>naturalOrder());
-                }
-                long allocated = bean.getThreadAllocatedBytes(thread) - before;
-                assertEquals("Every natural-order search must find its exact index", 65024, sum);
-                assertTrue("Natural string search allocated " + allocated
-                        + " bytes for 1024 existing queries; expected at most 1048576 bytes without copying stored characters",
-                        allocated >= 0 && allocated <= 1048576L);
+        long thread = Thread.currentThread().getId();
+        long before = bean.getThreadAllocatedBytes(thread);
+        int sum = 0;
+        for (int query = 0; query < 1024; query++) {
+            String key = values[query % values.length];
+            sum += mode == 0 ? serializer.valueArraySearch(stored, key)
+                    : serializer.valueArraySearch(stored, key,
+                    mode == 1 ? serializer : Comparator.<String>naturalOrder());
+        }
+        long allocated = bean.getThreadAllocatedBytes(thread) - before;
+        assertEquals("Every natural-order search must find its exact index", 65024, sum);
+        assertTrue("Natural string search allocated " + allocated
+                + " bytes for 1024 existing queries; expected at most 1048576 bytes without copying stored characters",
+                allocated >= 0 && allocated <= 1048576L);
     }
 }
