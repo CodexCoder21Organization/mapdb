@@ -5,6 +5,8 @@ import org.junit.Assert.*
 import org.mapdb.volume.SingleByteArrayVol
 import org.mapdb.volume.Volume
 import java.util.*
+import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.atomic.AtomicInteger
 
 class HTreeMapExpirationTest {
 
@@ -129,20 +131,38 @@ class HTreeMapExpirationTest {
 
     @Test (timeout = 100000)
     fun concurrentExpire_update() {
-        val map: HTreeMap<Int, Int> = HTreeMap.make(expireUpdateTTL = 300, concShift = 4,
-                valueSerializer = Serializer.INTEGER, keySerializer = Serializer.INTEGER)
-
-        val size = 10000
-        TT.fork(16){
-            val r = Random()
-            for(i in 0 until size){
-                map.put(i, r.nextInt())
+        val freshGenerations = ConcurrentHashMap<Int, Int>()
+        val writes = AtomicInteger()
+        val listener = MapModificationListener<Int, Int> { key, oldValue, newValue, triggered ->
+            if (!triggered) {
+                writes.incrementAndGet()
+            }
+            if (oldValue == null && newValue != null) {
+                freshGenerations[key] = newValue
+            } else {
+                freshGenerations.remove(key)
             }
         }
-        //everything will eventually expire
-        while(!map.isEmpty()) {
-            Thread.sleep(10)
+        val map: HTreeMap<Int, Int> = HTreeMap.make(expireUpdateTTL = 300, concShift = 4,
+                valueSerializer = Serializer.INTEGER, keySerializer = Serializer.INTEGER,
+                modificationListeners = arrayOf(listener))
+
+        try {
+            val size = 10000
+            TT.fork(16){
+                val r = Random()
+                for(i in 0 until size){
+                    map.put(i, r.nextInt())
+                }
+            }
+            assertEquals(16 * size, writes.get())
+            val expectedSurvivors = HashMap(freshGenerations)
+            Thread.sleep(map.expireUpdateTTL + 1)
             map.expireEvict()
+            assertTrue("Every final generation must expire; fresh generations: " + expectedSurvivors.size,
+                    map.isEmpty())
+        } finally {
+            map.close()
         }
     }
 
