@@ -1,0 +1,7 @@
+{
+  "groupId": "org.mapdb",
+  "artifactId": "mapdb",
+  "version": "3.1.0.1",
+  "packaging": "bundle",
+  "sha256": "c624d53784af2f5f0906a297e1567ed1bf810c616e90df5953b1ca1066db8f95"
+}
