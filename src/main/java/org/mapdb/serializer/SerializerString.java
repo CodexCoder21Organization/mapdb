@@ -56,6 +56,10 @@ public class SerializerString implements GroupSerializer<String> {
             // Preserve the original direct overload's exception, including its JDK diagnostic.
             key.toCharArray();
         }
+        return naturalValueArraySearch(keys, key);
+    }
+
+    private static int naturalValueArraySearch(Object keys, String key) {
         char[][] array = (char[][]) keys;
         int keyLength = key.length();
         int lo = 0;
@@ -83,7 +87,7 @@ public class SerializerString implements GroupSerializer<String> {
         // comparator, including a subclass override, still receives actual Strings.
         if (key != null && (comparator == Serializer.STRING || comparator == Serializer.STRING_DELTA ||
                 comparator == Serializer.STRING_ORIGHASH || comparator == Comparator.naturalOrder())) {
-            return valueArraySearch(vals, key);
+            return naturalValueArraySearch(vals, key);
         }
         char[][] array = (char[][]) vals;
         int lo = 0;
