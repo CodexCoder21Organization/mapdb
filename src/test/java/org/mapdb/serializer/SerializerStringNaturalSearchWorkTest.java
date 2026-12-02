@@ -50,9 +50,12 @@ public class SerializerStringNaturalSearchWorkTest {
         int sum = 0;
         for (int query = 0; query < 1024; query++) {
             String key = values[query % values.length];
-            sum += mode == 0 ? serializer.valueArraySearch(stored, key)
+            int result = mode == 0 ? serializer.valueArraySearch(stored, key)
                     : serializer.valueArraySearch(stored, key,
                     mode == 1 ? serializer : Comparator.<String>naturalOrder());
+            assertEquals("Every natural-order search must find its exact index",
+                    query % values.length, result);
+            sum += result;
         }
         long allocated = bean.getThreadAllocatedBytes(thread) - before;
         assertEquals("Every natural-order search must find its exact index", 65024, sum);
