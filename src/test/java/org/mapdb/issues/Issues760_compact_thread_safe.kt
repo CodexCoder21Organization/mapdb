@@ -1,23 +1,22 @@
 package org.mapdb.issues
 
+import com.google.common.util.concurrent.Uninterruptibles
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.mapdb.*
 import org.mapdb.volume.RandomAccessFileVol
 import java.io.Closeable
+import java.io.File
 import java.nio.file.Files
 import java.util.concurrent.CountDownLatch
-
 
 class Issues760_compact_thread_safe {
 
     @Test fun compactShouldBeThreadSafe1() = compactShouldBeThreadSafe(false,false)
     @Test fun compactShouldBeThreadSafeWhenUsedByDB1() = compactShouldBeThreadSafeWhenUsedByDB(false,false)
 
-
     @Test fun compactShouldBeThreadSafe2() = compactShouldBeThreadSafe(false,true)
     @Test fun compactShouldBeThreadSafeWhenUsedByDB2() = compactShouldBeThreadSafeWhenUsedByDB(false,true)
-
 
     @Test fun compactShouldBeThreadSafe3() = compactShouldBeThreadSafe(true,false)
     @Test fun compactShouldBeThreadSafeWhenUsedByDB3() = compactShouldBeThreadSafeWhenUsedByDB(true,false)
@@ -25,14 +24,10 @@ class Issues760_compact_thread_safe {
     @Test fun compactShouldBeThreadSafe4() = compactShouldBeThreadSafe(true,true)
     @Test fun compactShouldBeThreadSafeWhenUsedByDB4() = compactShouldBeThreadSafeWhenUsedByDB(true,true)
 
-
-    fun compactShouldBeThreadSafe(tx:Boolean, withCompactThread:Boolean) {
+    fun compactShouldBeThreadSafe(tx:Boolean, withCompactThread:Boolean) = withCompactionFile { db1 ->
         val entries = 1000
         val initValue = 1000
         val updateCount = 100
-
-        val db1 = TT.tempFile()
-
 
         val store =  if(!tx) StoreDirect.make(file = db1.absolutePath, volumeFactory = RandomAccessFileVol.FACTORY,
                 fileLockWait = 0,
@@ -55,76 +50,59 @@ class Issues760_compact_thread_safe {
                     checksum = false,
                     isThreadSafe = true ,
                     checksumHeaderBypass = false)
-        try {
+        Closeable { store.close() }.use {
             val recids = LongArray(entries)
             backgroundCompaction(withCompactThread) { store.compact() }.use {
-                //init entries
                 for (i in 0 until entries) {
                     recids[i] = store.put(initValue, Serializer.INTEGER)
                 }
                 assertEquals(recids.toSet().size, recids.size)
 
-
-                //update 5 times each entry
-                //increment each numbers based on previous saved value
                 for (k in 0 until updateCount) {
                     for (recid in recids) {
-                        //get -> increment -> store
                         store.update(recid, store.get(recid, Serializer.INTEGER)!!+1, Serializer.INTEGER)
                     }
                 }
             }
 
-            // verify
             for (recid in recids) {
                 assertEquals(initValue + updateCount, store.get(recid, Serializer.INTEGER)!!)
-            }
-        } finally {
-            store.close()
-            if (db1.exists()) {
-                db1.delete()
             }
         }
     }
 
-    fun compactShouldBeThreadSafeWhenUsedByDB(tx:Boolean, withCompactThread:Boolean) {
-        val db1 = TT.tempFile()
+    fun compactShouldBeThreadSafeWhenUsedByDB(tx:Boolean, withCompactThread:Boolean) = withCompactionFile { db1 ->
 
         val entries = 1000
         val initValue = 1000
         val expectedFinalValue = initValue + 5
 
-        val make = if(!tx) DBMaker.fileDB(db1).closeOnJvmShutdown().make()
-                    else DBMaker.fileDB(db1).closeOnJvmShutdown().transactionEnable().make()
-        try {
-            val open = make.hashMap("aaaaa", Serializer.INTEGER, Serializer.INTEGER).createOrOpen()
-            backgroundCompaction(withCompactThread) { make.getStore().compact() }.use {
-                //init entries
+        val maker = DBMaker.fileDB(db1).closeOnJvmShutdown()
+        if (tx) maker.transactionEnable()
+        maker.make().use { db ->
+            val open = db.hashMap("aaaaa", Serializer.INTEGER, Serializer.INTEGER).createOrOpen()
+            backgroundCompaction(withCompactThread) { db.getStore().compact() }.use {
                 for (i in 0..entries) {
                     open.put(i, initValue)
                 }
 
-                //update 5 times each entry
-                //increment each numbers based on previous saved value
                 for (k in 0..4) {
                     for (i in 0..entries) {
-                        //get -> increment -> store
                         open.put(i, (open[i] ?: 0) + 1)
                     }
                 }
             }
 
-            // verify
             for (i in 0..entries) {
                 assertEquals(expectedFinalValue, open[i] ?: 0)
             }
-        } finally {
-            make.close()
-            if (db1.exists()) {
-                db1.delete()
-            }
         }
     }
+}
+
+private fun withCompactionFile(block: (File) -> Unit) {
+    val file = TT.tempFile()
+    Closeable { Files.deleteIfExists(file.toPath()) }.use { block(file) }
 }
 
 internal fun backgroundCompaction(
@@ -133,13 +111,20 @@ internal fun backgroundCompaction(
         compact: () -> Unit
 ): Closeable {
     if (!enabled) return Closeable {}
+    var failure: Throwable? = null
     val worker = Thread {
-        while (stop.count != 0L) {
+        // Run at least once even if the updates finish before the worker starts.
+        do {
             compact()
             Thread.sleep(10)
-        }
+        } while (stop.count != 0L)
     }
     worker.isDaemon = true
+    worker.uncaughtExceptionHandler = Thread.UncaughtExceptionHandler { _, cause -> failure = cause }
     worker.start()
-    return Closeable { stop.countDown() }
+    return Closeable {
+        stop.countDown()
+        Uninterruptibles.joinUninterruptibly(worker)
+        failure?.let { throw it }
+    }
 }
