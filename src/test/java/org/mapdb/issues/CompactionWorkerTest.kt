@@ -46,34 +46,35 @@ class CompactionWorkerTest {
         var interruptPreserved = false
         var activeAtClose = false
         val observed = resource.use {
-            runCatching {
-                try {
-                    backgroundCompaction(true, stop) {
-                        worker = Thread.currentThread()
-                        admitted.countDown()
-                        // The owner must stop the loop before this admitted call can finish.
-                        check(stop.await(10, TimeUnit.SECONDS))
-                        try {
-                            store.compact()
-                        } catch (t: Throwable) {
-                            failure = t
-                            throw t
-                        }
-                        throw completed
-                    }.use {
-                        assertTrue(admitted.await(10, TimeUnit.SECONDS))
-                        if (interruptOwner) Thread.currentThread().interrupt()
+            try {
+                backgroundCompaction(true, stop) {
+                    worker = Thread.currentThread()
+                    admitted.countDown()
+                    // The owner must stop the loop before this admitted call can finish.
+                    check(stop.await(10, TimeUnit.SECONDS))
+                    try {
+                        store.compact()
+                    } catch (t: Throwable) {
+                        failure = t
+                        throw t
                     }
-                } finally {
-                    if (interruptOwner) interruptPreserved = Thread.interrupted()
-                    activeAtClose = worker?.isAlive == true
+                    throw completed
+                }.use {
+                    assertTrue(admitted.await(10, TimeUnit.SECONDS))
+                    if (interruptOwner) Thread.currentThread().interrupt()
                 }
-            }.exceptionOrNull()
+                null
+            } catch (t: Throwable) {
+                if (t !== completed) throw t
+                t
+            } finally {
+                if (interruptOwner) interruptPreserved = Thread.interrupted()
+                activeAtClose = worker?.isAlive == true
+            }
         }
         worker?.join(10_000)
-        failure?.let { throw AssertionError("Store closed before admitted compaction completed", it) }
+        failure?.let { throw AssertionError("Admitted compaction failed", it) }
         assertFalse("Compaction worker outlived the file", activeAtClose)
-        if (observed != null && observed !== completed) throw observed
         assertSame(completed, observed)
         if (interruptOwner) assertTrue("Owner interrupt was lost", interruptPreserved)
     }
