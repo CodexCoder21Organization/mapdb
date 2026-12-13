@@ -6,7 +6,7 @@ import org.mapdb.*
 import org.mapdb.volume.RandomAccessFileVol
 import java.io.Closeable
 import java.nio.file.Files
-import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.CountDownLatch
 
 
 class Issues760_compact_thread_safe {
@@ -127,15 +127,19 @@ class Issues760_compact_thread_safe {
     }
 }
 
-internal fun backgroundCompaction(enabled: Boolean, compact: () -> Unit): Closeable {
-    val running = AtomicBoolean(enabled)
+internal fun backgroundCompaction(
+        enabled: Boolean,
+        stop: CountDownLatch = CountDownLatch(1),
+        compact: () -> Unit
+): Closeable {
+    if (!enabled) return Closeable {}
     val worker = Thread {
-        while (running.get()) {
+        while (stop.count != 0L) {
             compact()
             Thread.sleep(10)
         }
     }
     worker.isDaemon = true
     worker.start()
-    return Closeable { running.set(false) }
+    return Closeable { stop.countDown() }
 }

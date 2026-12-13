@@ -11,7 +11,6 @@ import java.io.Closeable
 import java.nio.file.Files
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
-import java.util.concurrent.locks.LockSupport
 
 class CompactionWorkerTest {
     @Test fun stressAdmittedCompactionBeforeStoreClose() {
@@ -39,47 +38,43 @@ class CompactionWorkerTest {
     }
 
     private fun checkShutdown(store: Store, resource: Closeable, interruptOwner: Boolean = false) {
-        val owner = Thread.currentThread()
         val admitted = CountDownLatch(1)
-        val leaving = CountDownLatch(1)
-        lateinit var worker: Thread
+        val stop = CountDownLatch(1)
+        val completed = AssertionError("Admitted compaction completed")
+        var worker: Thread? = null
         var failure: Throwable? = null
         var interruptPreserved = false
-        resource.use {
-            val compaction = backgroundCompaction(true) {
-                worker = Thread.currentThread()
-                admitted.countDown()
-                check(leaving.await(10, TimeUnit.SECONDS))
-                // Let the owner reach its wait for us or prematurely close the file.
-                for (attempt in 1..10_000) {
-                    if (store.isClosed || owner.state == Thread.State.WAITING) break
-                    check(attempt < 10_000) { "Owner neither waited for compaction nor closed the store" }
-                    LockSupport.parkNanos(TimeUnit.MILLISECONDS.toNanos(1))
-                }
+        var activeAtClose = false
+        val observed = resource.use {
+            runCatching {
                 try {
-                    store.compact()
-                } catch (t: Throwable) {
-                    failure = t
-                    throw t
-                }
-            }
-            try {
-                compaction.use {
-                    try {
+                    backgroundCompaction(true, stop) {
+                        worker = Thread.currentThread()
+                        admitted.countDown()
+                        // The owner must stop the loop before this admitted call can finish.
+                        check(stop.await(10, TimeUnit.SECONDS))
+                        try {
+                            store.compact()
+                        } catch (t: Throwable) {
+                            failure = t
+                            throw t
+                        }
+                        throw completed
+                    }.use {
                         assertTrue(admitted.await(10, TimeUnit.SECONDS))
-                        if (interruptOwner) owner.interrupt()
-                    } finally {
-                        leaving.countDown()
+                        if (interruptOwner) Thread.currentThread().interrupt()
                     }
+                } finally {
+                    if (interruptOwner) interruptPreserved = Thread.interrupted()
+                    activeAtClose = worker?.isAlive == true
                 }
-            } finally {
-                if (interruptOwner) interruptPreserved = Thread.interrupted()
-            }
+            }.exceptionOrNull()
         }
-        val activeAtClose = worker.isAlive
-        worker.join(10_000)
+        worker?.join(10_000)
         failure?.let { throw AssertionError("Store closed before admitted compaction completed", it) }
         assertFalse("Compaction worker outlived the file", activeAtClose)
+        if (observed != null && observed !== completed) throw observed
+        assertSame(completed, observed)
         if (interruptOwner) assertTrue("Owner interrupt was lost", interruptPreserved)
     }
 
