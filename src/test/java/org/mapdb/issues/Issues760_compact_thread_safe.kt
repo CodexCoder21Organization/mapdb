@@ -1,21 +1,22 @@
 package org.mapdb.issues
 
+import com.google.common.util.concurrent.Uninterruptibles
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.mapdb.*
 import org.mapdb.volume.RandomAccessFileVol
-import java.util.concurrent.atomic.AtomicBoolean
-
+import java.io.Closeable
+import java.io.File
+import java.nio.file.Files
+import java.util.concurrent.CountDownLatch
 
 class Issues760_compact_thread_safe {
 
     @Test fun compactShouldBeThreadSafe1() = compactShouldBeThreadSafe(false,false)
     @Test fun compactShouldBeThreadSafeWhenUsedByDB1() = compactShouldBeThreadSafeWhenUsedByDB(false,false)
 
-
     @Test fun compactShouldBeThreadSafe2() = compactShouldBeThreadSafe(false,true)
     @Test fun compactShouldBeThreadSafeWhenUsedByDB2() = compactShouldBeThreadSafeWhenUsedByDB(false,true)
-
 
     @Test fun compactShouldBeThreadSafe3() = compactShouldBeThreadSafe(true,false)
     @Test fun compactShouldBeThreadSafeWhenUsedByDB3() = compactShouldBeThreadSafeWhenUsedByDB(true,false)
@@ -23,17 +24,11 @@ class Issues760_compact_thread_safe {
     @Test fun compactShouldBeThreadSafe4() = compactShouldBeThreadSafe(true,true)
     @Test fun compactShouldBeThreadSafeWhenUsedByDB4() = compactShouldBeThreadSafeWhenUsedByDB(true,true)
 
-
-    fun compactShouldBeThreadSafe(tx:Boolean, withCompactThread:Boolean) {
+    fun compactShouldBeThreadSafe(tx:Boolean, withCompactThread:Boolean) = withCompactionFile { db1 ->
         val entries = 1000
         val initValue = 1000
         val updateCount = 100
-        val end = AtomicBoolean(withCompactThread)
 
-        val db1 = TT.tempFile()
-
-
-        //val store = DBMaker.fileDB(db1).closeOnJvmShutdown().make().getStore()
         val store =  if(!tx) StoreDirect.make(file = db1.absolutePath, volumeFactory = RandomAccessFileVol.FACTORY,
                 fileLockWait = 0,
                 allocateIncrement = 0,
@@ -50,101 +45,97 @@ class Issues760_compact_thread_safe {
                     fileLockWait = 0,
                     allocateIncrement = 0,
                     allocateStartSize = 0,
-                    fileDeleteAfterClose = false,
+                    fileDeleteAfterClose = true,
                     concShift = DataIO.shift(DataIO.nextPowTwo(8)),
                     checksum = false,
                     isThreadSafe = true ,
                     checksumHeaderBypass = false)
-        try {
-            //compact continuous loop
-            val compact = Thread({
-                while (end.get()) {
-                    store.compact()
-                    Thread.sleep(10)
-                }
-            })
-            compact.isDaemon=true
-            compact.start()
-
-            //init entries
+        Closeable { store.close() }.use {
             val recids = LongArray(entries)
-            for (i in 0 until entries) {
-                recids[i] = store.put(initValue, Serializer.INTEGER)
-            }
-            assertEquals(recids.toSet().size, recids.size)
+            backgroundCompaction(withCompactThread) { store.compact() }.use {
+                for (i in 0 until entries) {
+                    recids[i] = store.put(initValue, Serializer.INTEGER)
+                }
+                assertEquals(recids.toSet().size, recids.size)
 
-
-            //update 5 times each entry
-            //increment each numbers based on previous saved value
-            for (k in 0 until updateCount) {
-                for (recid in recids) {
-                    //get -> increment -> store
-                    store.update(recid, store.get(recid, Serializer.INTEGER)!!+1, Serializer.INTEGER)
+                for (k in 0 until updateCount) {
+                    for (recid in recids) {
+                        store.update(recid, store.get(recid, Serializer.INTEGER)!!+1, Serializer.INTEGER)
+                    }
                 }
             }
-            end.set(false)
 
-            // verify
             for (recid in recids) {
                 assertEquals(initValue + updateCount, store.get(recid, Serializer.INTEGER)!!)
-            }
-        } finally {
-            store.close()
-            if (db1.exists()) {
-                db1.delete()
             }
         }
     }
 
-    //will most likely fail, during read or write operation
-    //due to compact thread loop
-
-    fun compactShouldBeThreadSafeWhenUsedByDB(tx:Boolean, withCompactThread:Boolean) {
-        val db1 = TT.tempFile()
-
+    fun compactShouldBeThreadSafeWhenUsedByDB(tx:Boolean, withCompactThread:Boolean) = withCompactionDatabase(tx) { db ->
         val entries = 1000
         val initValue = 1000
         val expectedFinalValue = initValue + 5
-        val end = AtomicBoolean(withCompactThread)
 
-        val make = if(!tx) DBMaker.fileDB(db1).closeOnJvmShutdown().make()
-                    else DBMaker.fileDB(db1).closeOnJvmShutdown().transactionEnable().make()
-        try {
-            val open = make.hashMap("aaaaa", Serializer.INTEGER, Serializer.INTEGER).createOrOpen()
-            //compact continuous loop
-            val compact = Thread({
-                while (end.get()) {
-                    make.getStore().compact()
-                    Thread.sleep(10)
-                }
-            })
-            compact.isDaemon=true
-            compact.start()
-
-            //init entries
+        val open = db.hashMap("aaaaa", Serializer.INTEGER, Serializer.INTEGER).createOrOpen()
+        backgroundCompaction(withCompactThread) { db.getStore().compact() }.use {
             for (i in 0..entries) {
                 open.put(i, initValue)
             }
 
-            //update 5 times each entry
-            //increment each numbers based on previous saved value
             for (k in 0..4) {
                 for (i in 0..entries) {
-                    //get -> increment -> store
                     open.put(i, (open[i] ?: 0) + 1)
                 }
             }
-            end.set(false)
-
-            // verify
-            for (i in 0..entries) {
-                assertEquals(expectedFinalValue, open[i] ?: 0)
-            }
-        } finally {
-            make.close()
-            if (db1.exists()) {
-                db1.delete()
-            }
         }
+
+        for (i in 0..entries) {
+            assertEquals(expectedFinalValue, open[i] ?: 0)
+        }
+    }
+}
+
+internal fun withCompactionDatabase(tx: Boolean, block: (DB) -> Unit) = withCompactionFile { file ->
+    val maker = DBMaker.fileDB(file).closeOnJvmShutdown()
+    if (tx) maker.transactionEnable().fileDeleteAfterClose()
+    maker.make().use(block)
+}
+
+private fun withCompactionFile(block: (File) -> Unit) {
+    val directory = TT.tempDir()
+    val file = File(directory, "store")
+    Closeable {
+        Files.deleteIfExists(file.toPath())
+        val remaining = Files.newDirectoryStream(directory.toPath()).use { it.toList() }
+        Closeable {
+            remaining.forEach { Files.deleteIfExists(it) }
+            Files.delete(directory.toPath())
+        }.use {
+            assertEquals("Files left after closing the store", emptyList<String>(), remaining.map { it.fileName.toString() })
+        }
+    }.use { block(file) }
+}
+
+internal fun backgroundCompaction(
+        enabled: Boolean,
+        stop: CountDownLatch = CountDownLatch(1),
+        compact: () -> Unit
+): Closeable {
+    if (!enabled) return Closeable {}
+    var failure: Throwable? = null
+    val worker = Thread {
+        // Run at least once even if the updates finish before the worker starts.
+        do {
+            compact()
+            Thread.sleep(10)
+        } while (stop.count != 0L)
+    }
+    worker.isDaemon = true
+    worker.uncaughtExceptionHandler = Thread.UncaughtExceptionHandler { _, cause -> failure = cause }
+    worker.start()
+    return Closeable {
+        stop.countDown()
+        Uninterruptibles.joinUninterruptibly(worker)
+        failure?.let { throw it }
     }
 }
