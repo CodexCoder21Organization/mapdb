@@ -45,7 +45,7 @@ class Issues760_compact_thread_safe {
                     fileLockWait = 0,
                     allocateIncrement = 0,
                     allocateStartSize = 0,
-                    fileDeleteAfterClose = false,
+                    fileDeleteAfterClose = true,
                     concShift = DataIO.shift(DataIO.nextPowTwo(8)),
                     checksum = false,
                     isThreadSafe = true ,
@@ -97,7 +97,7 @@ class Issues760_compact_thread_safe {
 
 internal fun withCompactionDatabase(tx: Boolean, block: (DB) -> Unit) = withCompactionFile { file ->
     val maker = DBMaker.fileDB(file).closeOnJvmShutdown()
-    if (tx) maker.transactionEnable()
+    if (tx) maker.transactionEnable().fileDeleteAfterClose()
     maker.make().use(block)
 }
 
