@@ -101,8 +101,18 @@ class Issues760_compact_thread_safe {
 }
 
 private fun withCompactionFile(block: (File) -> Unit) {
-    val file = TT.tempFile()
-    Closeable { Files.deleteIfExists(file.toPath()) }.use { block(file) }
+    val directory = TT.tempDir()
+    val file = File(directory, "store")
+    Closeable {
+        Files.deleteIfExists(file.toPath())
+        val remaining = Files.newDirectoryStream(directory.toPath()).use { it.toList() }
+        try {
+            assertEquals("Files left after closing the store", emptyList<File>(), remaining.map { it.toFile() })
+        } finally {
+            remaining.forEach { Files.deleteIfExists(it) }
+            Files.delete(directory.toPath())
+        }
+    }.use { block(file) }
 }
 
 internal fun backgroundCompaction(
