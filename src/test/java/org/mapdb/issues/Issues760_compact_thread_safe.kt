@@ -4,6 +4,8 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.mapdb.*
 import org.mapdb.volume.RandomAccessFileVol
+import java.io.Closeable
+import java.nio.file.Files
 import java.util.concurrent.atomic.AtomicBoolean
 
 
@@ -28,12 +30,10 @@ class Issues760_compact_thread_safe {
         val entries = 1000
         val initValue = 1000
         val updateCount = 100
-        val end = AtomicBoolean(withCompactThread)
 
         val db1 = TT.tempFile()
 
 
-        //val store = DBMaker.fileDB(db1).closeOnJvmShutdown().make().getStore()
         val store =  if(!tx) StoreDirect.make(file = db1.absolutePath, volumeFactory = RandomAccessFileVol.FACTORY,
                 fileLockWait = 0,
                 allocateIncrement = 0,
@@ -56,33 +56,24 @@ class Issues760_compact_thread_safe {
                     isThreadSafe = true ,
                     checksumHeaderBypass = false)
         try {
-            //compact continuous loop
-            val compact = Thread({
-                while (end.get()) {
-                    store.compact()
-                    Thread.sleep(10)
-                }
-            })
-            compact.isDaemon=true
-            compact.start()
-
-            //init entries
             val recids = LongArray(entries)
-            for (i in 0 until entries) {
-                recids[i] = store.put(initValue, Serializer.INTEGER)
-            }
-            assertEquals(recids.toSet().size, recids.size)
+            backgroundCompaction(withCompactThread) { store.compact() }.use {
+                //init entries
+                for (i in 0 until entries) {
+                    recids[i] = store.put(initValue, Serializer.INTEGER)
+                }
+                assertEquals(recids.toSet().size, recids.size)
 
 
-            //update 5 times each entry
-            //increment each numbers based on previous saved value
-            for (k in 0 until updateCount) {
-                for (recid in recids) {
-                    //get -> increment -> store
-                    store.update(recid, store.get(recid, Serializer.INTEGER)!!+1, Serializer.INTEGER)
+                //update 5 times each entry
+                //increment each numbers based on previous saved value
+                for (k in 0 until updateCount) {
+                    for (recid in recids) {
+                        //get -> increment -> store
+                        store.update(recid, store.get(recid, Serializer.INTEGER)!!+1, Serializer.INTEGER)
+                    }
                 }
             }
-            end.set(false)
 
             // verify
             for (recid in recids) {
@@ -96,45 +87,32 @@ class Issues760_compact_thread_safe {
         }
     }
 
-    //will most likely fail, during read or write operation
-    //due to compact thread loop
-
     fun compactShouldBeThreadSafeWhenUsedByDB(tx:Boolean, withCompactThread:Boolean) {
         val db1 = TT.tempFile()
 
         val entries = 1000
         val initValue = 1000
         val expectedFinalValue = initValue + 5
-        val end = AtomicBoolean(withCompactThread)
 
         val make = if(!tx) DBMaker.fileDB(db1).closeOnJvmShutdown().make()
                     else DBMaker.fileDB(db1).closeOnJvmShutdown().transactionEnable().make()
         try {
             val open = make.hashMap("aaaaa", Serializer.INTEGER, Serializer.INTEGER).createOrOpen()
-            //compact continuous loop
-            val compact = Thread({
-                while (end.get()) {
-                    make.getStore().compact()
-                    Thread.sleep(10)
-                }
-            })
-            compact.isDaemon=true
-            compact.start()
-
-            //init entries
-            for (i in 0..entries) {
-                open.put(i, initValue)
-            }
-
-            //update 5 times each entry
-            //increment each numbers based on previous saved value
-            for (k in 0..4) {
+            backgroundCompaction(withCompactThread) { make.getStore().compact() }.use {
+                //init entries
                 for (i in 0..entries) {
-                    //get -> increment -> store
-                    open.put(i, (open[i] ?: 0) + 1)
+                    open.put(i, initValue)
+                }
+
+                //update 5 times each entry
+                //increment each numbers based on previous saved value
+                for (k in 0..4) {
+                    for (i in 0..entries) {
+                        //get -> increment -> store
+                        open.put(i, (open[i] ?: 0) + 1)
+                    }
                 }
             }
-            end.set(false)
 
             // verify
             for (i in 0..entries) {
@@ -147,4 +125,17 @@ class Issues760_compact_thread_safe {
             }
         }
     }
+}
+
+internal fun backgroundCompaction(enabled: Boolean, compact: () -> Unit): Closeable {
+    val running = AtomicBoolean(enabled)
+    val worker = Thread {
+        while (running.get()) {
+            compact()
+            Thread.sleep(10)
+        }
+    }
+    worker.isDaemon = true
+    worker.start()
+    return Closeable { running.set(false) }
 }
