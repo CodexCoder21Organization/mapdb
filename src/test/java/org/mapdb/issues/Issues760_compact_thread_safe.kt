@@ -71,33 +71,34 @@ class Issues760_compact_thread_safe {
         }
     }
 
-    fun compactShouldBeThreadSafeWhenUsedByDB(tx:Boolean, withCompactThread:Boolean) = withCompactionFile { db1 ->
-
+    fun compactShouldBeThreadSafeWhenUsedByDB(tx:Boolean, withCompactThread:Boolean) = withCompactionDatabase(tx) { db ->
         val entries = 1000
         val initValue = 1000
         val expectedFinalValue = initValue + 5
 
-        val maker = DBMaker.fileDB(db1).closeOnJvmShutdown()
-        if (tx) maker.transactionEnable()
-        maker.make().use { db ->
-            val open = db.hashMap("aaaaa", Serializer.INTEGER, Serializer.INTEGER).createOrOpen()
-            backgroundCompaction(withCompactThread) { db.getStore().compact() }.use {
-                for (i in 0..entries) {
-                    open.put(i, initValue)
-                }
-
-                for (k in 0..4) {
-                    for (i in 0..entries) {
-                        open.put(i, (open[i] ?: 0) + 1)
-                    }
-                }
+        val open = db.hashMap("aaaaa", Serializer.INTEGER, Serializer.INTEGER).createOrOpen()
+        backgroundCompaction(withCompactThread) { db.getStore().compact() }.use {
+            for (i in 0..entries) {
+                open.put(i, initValue)
             }
 
-            for (i in 0..entries) {
-                assertEquals(expectedFinalValue, open[i] ?: 0)
+            for (k in 0..4) {
+                for (i in 0..entries) {
+                    open.put(i, (open[i] ?: 0) + 1)
+                }
             }
         }
+
+        for (i in 0..entries) {
+            assertEquals(expectedFinalValue, open[i] ?: 0)
+        }
     }
+}
+
+internal fun withCompactionDatabase(tx: Boolean, block: (DB) -> Unit) = withCompactionFile { file ->
+    val maker = DBMaker.fileDB(file).closeOnJvmShutdown()
+    if (tx) maker.transactionEnable()
+    maker.make().use(block)
 }
 
 private fun withCompactionFile(block: (File) -> Unit) {
@@ -106,11 +107,11 @@ private fun withCompactionFile(block: (File) -> Unit) {
     Closeable {
         Files.deleteIfExists(file.toPath())
         val remaining = Files.newDirectoryStream(directory.toPath()).use { it.toList() }
-        try {
-            assertEquals("Files left after closing the store", emptyList<File>(), remaining.map { it.toFile() })
-        } finally {
+        Closeable {
             remaining.forEach { Files.deleteIfExists(it) }
             Files.delete(directory.toPath())
+        }.use {
+            assertEquals("Files left after closing the store", emptyList<String>(), remaining.map { it.fileName.toString() })
         }
     }.use { block(file) }
 }

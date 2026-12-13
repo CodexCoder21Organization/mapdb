@@ -4,6 +4,7 @@ import org.junit.Assert.*
 import org.junit.Test
 import org.mapdb.DBMaker
 import org.mapdb.Store
+import org.mapdb.Serializer
 import org.mapdb.StoreDirect
 import org.mapdb.TT
 import org.mapdb.volume.RandomAccessFileVol
@@ -77,6 +78,18 @@ class CompactionWorkerTest {
         assertFalse("Compaction worker outlived the file", activeAtClose)
         assertSame(completed, observed)
         if (interruptOwner) assertTrue("Owner interrupt was lost", interruptPreserved)
+    }
+
+    @Test fun transactionFilesAreRemovedEvenWhenTheOwnerFails() {
+        val ownerFailure = AssertionError("owner failed after writing")
+        val observed = runCatching {
+            withCompactionDatabase(true) { db ->
+                db.hashMap("data", Serializer.INTEGER, Serializer.INTEGER).createOrOpen().put(1, 2)
+                throw ownerFailure
+            }
+        }.exceptionOrNull()
+        assertSame(ownerFailure, observed)
+        assertArrayEquals(emptyArray<Throwable>(), ownerFailure.suppressed)
     }
 
     @Test fun stressWorkerFailureReachesOwner() {
